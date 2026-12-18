@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>boda — Physics Practical Hub (80 MCQs)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --surface-3: #1e2c4b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --violet: #8b5cf6;
+      --violet-soft: rgba(139, 92, 246, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.16), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 18px 12px 16px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 0%, #67e8f9 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    header.hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0 22px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: rgba(6, 182, 212, 0.45); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #052019;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.28);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      background: var(--surface-2);
+    }
+
+    .quiz-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16) 0%, rgba(139, 92, 246, 0.14) 55%, var(--surface) 100%);
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .quiz-card h3 { font-size: 17px; margin-bottom: 4px; }
+    .quiz-card p { font-size: 13px; color: var(--muted); }
+
+    .best-score {
+      font-size: 12px;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #052019;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.28); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .hidden { display: none !important; }
+
+    /* Study Hub */
+    .exp-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .exp-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .exp-btn.active {
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
+    }
+
+    .guide-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .guide-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .guide-block h4 {
+      color: #67e8f9;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .guide-block.trap {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--amber-soft);
+    }
+    .guide-block.trap h4 { color: #fcd34d; }
+
+    .guide-block.calc {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--emerald-soft);
+    }
+    .guide-block.calc h4 { color: #6ee7b7; }
+
+    .guide-list {
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: start;
+    }
+    .mini-table th {
+      background: rgba(255,255,255,0.06);
+      color: #67e8f9;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stat-chip.ok { color: var(--emerald); border-color: rgba(16, 185, 129, 0.4); }
+    .stat-chip.err { color: var(--rose); border-color: rgba(244, 63, 94, 0.4); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transition: width 0.3s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #67e8f9;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: clamp(16px, 2.5vw, 19px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .q-sub {
+      font-size: 14px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.04);
+      border-inline-start: 3px solid var(--cyan);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hint-toggle {
+      background: transparent;
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .hint-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .options { display: grid; gap: 10px; }
+
+    .opt-btn {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: var(--surface-3);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #d1fae5; }
+    .opt-btn.correct .opt-letter { background: var(--emerald); color: #052019; }
+    .opt-btn.wrong { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+    .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.75;
+      border: 1px solid var(--border);
+    }
+    .explanation-box.ok { border-color: rgba(16, 185, 129, 0.5); background: var(--emerald-soft); }
+    .explanation-box.err { border-color: rgba(244, 63, 94, 0.5); background: var(--rose-soft); }
+    .explanation-box strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-box { text-align: center; padding: 30px 18px; }
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 6px solid var(--cyan);
+    }
+    .score-ring .big { font-size: 32px; font-weight: 900; line-height: 1.1; }
+    .score-ring .small { font-size: 13px; color: var(--muted); }
+    .result-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-logo">B</span>
+        <span>boda <span style="color:var(--muted);font-weight:600;font-size:13px;">| Physics Lab Hub</span></span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language mode">
+        <button class="lang-btn active" data-lang="both">عربي + EN</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-pill" id="hero-pill">O6U · Physics Practical Exam Prep · 80 MCQs</div>
+      <h1 id="hero-title">boda — Physics Practical Hub</h1>
+      <p id="hero-sub">Everything you need in one place: full study guide, calculator recipes, MCQ traps, and 80 bilingual practice questions.</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-home">Quizzes</button>
+      <button class="tab-btn" id="tab-guide">Full Study Guide</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="grid">
+        <div class="card quiz-card featured" data-quiz="mock">
+          <div>
+            <div class="card-top">
+              <span class="icon-box">🎯</span>
+              <span class="pill" id="pill-mock">20 Mixed MCQs</span>
+            </div>
+            <h3 id="title-mock">Full Moodle Mock Exam</h3>
+            <p id="desc-mock">Real exam simulation: 20 balanced random questions from all 3 experiments.</p>
+          </div>
+          <div class="card-top">
+            <span class="best-score" id="best-mock"></span>
+            <span class="btn btn-primary" style="padding:8px 16px;font-size:13px;" id="cta-mock">Start Exam</span>
+          </div>
+        </div>
+
+        <div class="card quiz-card" data-quiz="freefall">
+          <div>
+            <div class="card-top">
+              <span class="icon-box">🪂</span>
+              <span class="pill" id="pill-freefall">22 MCQs</span>
+            </div>
+            <h3 id="title-freefall">1. Free Fall</h3>
+            <p id="desc-freefall">Concepts, apparatus, equations, graphs, slope &amp; g.</p>
+          </div>
+          <div class="card-top">
+            <span class="best-score" id="best-freefall"></span>
+            <span class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" data-start-label="true">Start</span>
+          </div>
+        </div>
+
+        <div class="card quiz-card" data-quiz="ohm">
+          <div>
+            <div class="card-top">
+              <span class="icon-box">⚡</span>
+              <span class="pill" id="pill-ohm">22 MCQs</span>
+            </div>
+            <h3 id="title-ohm">2. Ohm's Law</h3>
+            <p id="desc-ohm">Definitions, units, meters, series/parallel, slope &amp; error.</p>
+          </div>
+          <div class="card-top">
+            <span class="best-score" id="best-ohm"></span>
+            <span class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" data-start-label="true">Start</span>
+          </div>
+        </div>
+
+        <div class="card quiz-card" data-quiz="efield">
+          <div>
+            <div class="card-top">
+              <span class="icon-box">🧲</span>
+              <span class="pill" id="pill-efield">22 MCQs</span>
+            </div>
+            <h3 id="title-efield">3. Electric Field</h3>
+            <p id="desc-efield">Formula, field lines, conversions, inverse-square &amp; PhET.</p>
+          </div>
+          <div class="card-top">
+            <span class="best-score" id="best-efield"></span>
+            <span class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" data-start-label="true">Start</span>
+          </div>
+        </div>
+
+        <div class="card quiz-card" data-quiz="drill">
+          <div>
+            <div class="card-top">
+              <span class="icon-box">🧮</span>
+              <span class="pill" id="pill-drill">14 MCQs</span>
+            </div>
+            <h3 id="title-drill">Calculator Drill: Error &amp; E</h3>
+            <p id="desc-drill">Focused practice on Percentage Error and E = kq/r² substitutions.</p>
+          </div>
+          <div class="card-top">
+            <span class="best-score" id="best-drill"></span>
+            <span class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" data-start-label="true">Start</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL STUDY GUIDE VIEW -->
+    <section id="view-guide" class="hidden">
+      <div class="card">
+        <div class="exp-tabs">
+          <button class="exp-btn active" data-exp="ff" id="exp-tab-ff">1. Free Fall</button>
+          <button class="exp-btn" data-exp="ohm" id="exp-tab-ohm">2. Ohm's Law</button>
+          <button class="exp-btn" data-exp="ef" id="exp-tab-ef">3. Electric Field</button>
+          <button class="exp-btn" data-exp="calc" id="exp-tab-calc">Calculator Hacks</button>
+        </div>
+        <div id="guide-content" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-header">
+        <button class="btn btn-secondary" id="btn-back">Back</button>
+        <div class="stats-row">
+          <span class="stat-chip" id="stat-progress">1 / 14</span>
+          <span class="stat-chip ok" id="stat-correct">Correct: 0</span>
+          <span class="stat-chip err" id="stat-wrong">Wrong: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span id="q-topic">Free Fall</span>
+          <span id="q-number">Question 1</span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div class="q-sub hidden" id="q-sub"></div>
+
+        <button class="hint-toggle" id="btn-hint">Hint</button>
+        <div class="hint-box hidden" id="hint-box"></div>
+
+        <div class="options" id="options-list"></div>
+        <div class="explanation-box hidden" id="explanation-box"></div>
+
+        <div class="quiz-footer">
+          <span style="font-size:12px;color:var(--muted);" id="quiz-title-label"></span>
+          <button class="btn btn-primary" id="btn-next" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-result" class="hidden">
+      <div class="card result-box">
+        <div class="score-ring" id="score-ring">
+          <div class="big" id="res-score">0/0</div>
+          <div class="small" id="res-pct">0%</div>
+        </div>
+        <h2 id="res-title"></h2>
+        <p style="color:var(--muted);margin-top:6px;" id="res-msg"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary hidden" id="btn-retry-wrong"></button>
+          <button class="btn btn-secondary" id="btn-retake"></button>
+          <button class="btn btn-secondary" id="btn-home-from-res"></button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Built by boda · Physics Practical Study Hub (80 Bilingual MCQs)</footer>
+  </div>
+
+  <script>
+    // Language mode: "both" | "en" | "ar"
+    let langMode = "both";
+    let activeExp = "ff";
+
+    const UI = {
+      both: {
+        dir: "rtl",
+        pill: "boda · O6U Physics Practical · 80 MCQs",
+        title: "boda — Physics Practical Hub",
+        sub: "كل اللي محتاجه في مكان واحد عشان متذاكرش من غيره: شرح كامل + فخاخ الامتحان + خطوات الآلة + 80 سؤال عربي وإنجليزي.",
+        tabHome: "الكويزات (Quizzes)",
+        tabGuide: "الشرح الكامل (Study Guide)",
+        mockPill: "20 سؤال مكس",
+        mockTitle: "امتحان محاكاة كامل (Moodle Mock)",
+        mockDesc: "نفس نظام الامتحان الحقيقي: 20 سؤال عشوائي متوازن من الـ 3 تجارب.",
+        mockCta: "ابدأ الامتحان",
+        ffPill: "22 سؤال",
+        ffTitle: "1. السقوط الحر (Free Fall)",
+        ffDesc: "المفهوم، الجهاز، المعادلات، الميل g/2، وحسابات السرعة.",
+        ohmPill: "22 سؤال",
+        ohmTitle: "2. قانون أوم (Ohm's Law)",
+        ohmDesc: "التعريفات، الوحدات، التوصيل، التوالي/التوازي، ونسبة الخطأ.",
+        efPill: "22 سؤال",
+        efTitle: "3. المجال الكهربي (Electric Field)",
+        efDesc: "القانون، خطوط المجال، التحويلات، PhET، وأسئلة متنوعة.",
+        drPill: "14 سؤال مركز",
+        drTitle: "تدريب الآلة: Error & E = kq/r²",
+        drDesc: "تمارين إضافية بأرقام مختلفة على نسبة الخطأ والمجال الكهربي.",
+        start: "ابدأ",
+        back: "← رجوع",
+        correctLbl: "صح",
+        wrongLbl: "غلط",
+        hintBtn: "💡 تلميح / مساعدة",
+        next: "السؤال التالي ←",
+        finish: "عرض النتيجة النهائية",
+        retryWrong: "أعد الأسئلة الغلط بس",
+        retake: "إعادة الكويز",
+        home: "رجوع للقائمة",
+        expOk: "✅ إجابة صح!",
+        expErr: (L) => `❌ الإجابة الصح هي ${L}`,
+        best: (sc, pct) => `أعلى درجة: ${sc} (${pct}%)`,
+        expTabs: ["1. Free Fall", "2. Ohm's Law", "3. Electric Field", "حيل الآلة الحاسبة"]
+      },
+      en: {
+        dir: "ltr",
+        pill: "boda · O6U Physics Practical · 80 MCQs",
+        title: "boda — Physics Practical Hub",
+        sub: "Your all-in-one study companion: full experiment guides, exam traps, calculator recipes, and 80 practice MCQs.",
+        tabHome: "Quizzes",
+        tabGuide: "Full Study Guide",
+        mockPill: "20 Mixed MCQs",
+        mockTitle: "Full Moodle Mock Exam",
+        mockDesc: "Real exam simulation: 20 balanced random questions from all 3 experiments.",
+        mockCta: "Start Exam",
+        ffPill: "22 MCQs",
+        ffTitle: "1. Free Fall",
+        ffDesc: "Definitions, apparatus, equations, y–t² slope, and velocity.",
+        ohmPill: "22 MCQs",
+        ohmTitle: "2. Ohm's Law",
+        ohmDesc: "Units, voltmeter/ammeter, series/parallel, slope, and % error.",
+        efPill: "22 MCQs",
+        efTitle: "3. Electric Field",
+        efDesc: "Coulomb's formula, field lines, unit conversions, and PhET.",
+        drPill: "14 MCQs",
+        drTitle: "Calculator Drill: Error & E",
+        drDesc: "Extra practice on Percentage Error and E = kq/r² problems.",
+        start: "Start",
+        back: "← Back",
+        correctLbl: "Correct",
+        wrongLbl: "Wrong",
+        hintBtn: "💡 Show Hint",
+        next: "Next Question →",
+        finish: "Show Results",
+        retryWrong: "Retry Wrong Only",
+        retake: "Retake Quiz",
+        home: "Back to Menu",
+        expOk: "✅ Correct!",
+        expErr: (L) => `❌ Correct answer is ${L}`,
+        best: (sc, pct) => `Best: ${sc} (${pct}%)`,
+        expTabs: ["1. Free Fall", "2. Ohm's Law", "3. Electric Field", "Calculator Hacks"]
+      },
+      ar: {
+        dir: "rtl",
+        pill: "boda · عملي الفيزيا · 80 سؤال",
+        title: "boda — بنك عملي الفيزيا",
+        sub: "منصة كاملة تلم بيها العملي من غير أي مصدر تاني: شرح مبسط، أشهر الفخاخ، خطوات الآلة، و80 سؤال محلولين.",
+        tabHome: "الكويزات",
+        tabGuide: "الشرح الكامل",
+        mockPill: "20 سؤال مكس",
+        mockTitle: "امتحان محاكاة كامل (20 سؤال)",
+        mockDesc: "محاكاة للامتحان الحقيقي: 20 سؤال عشوائي متوازن من الـ 3 تجارب.",
+        mockCta: "ابدأ الامتحان",
+        ffPill: "22 سؤال",
+        ffTitle: "1. السقوط الحر",
+        ffDesc: "المفاهيم، الجهاز، المعادلات، الرسم البياني، والميل g/2.",
+        ohmPill: "22 سؤال",
+        ohmTitle: "2. قانون أوم",
+        ohmDesc: "التعريفات، الوحدات، التوصيل، التوالي والتوازي، ونسبة الخطأ.",
+        efPill: "22 سؤال",
+        efTitle: "3. المجال الكهربي",
+        efDesc: "القانون، خطوط المجال، التحويلات، ومسائل متنوعة.",
+        drPill: "14 سؤال",
+        drTitle: "تدريب الآلة: الخطأ والمجال",
+        drDesc: "أسئلة مركزة على نسبة الخطأ والتعويض في قانون المجال.",
+        start: "ابدأ",
+        back: "← رجوع",
+        correctLbl: "صح",
+        wrongLbl: "غلط",
+        hintBtn: "💡 مساعدة",
+        next: "السؤال التالي ←",
+        finish: "عرض النتيجة",
+        retryWrong: "أعد الغلط بس",
+        retake: "إعادة الكويز",
+        home: "رجوع للقائمة",
+        expOk: "✅ إجابة صح!",
+        expErr: (L) => `❌ الإجابة الصح هي ${L}`,
+        best: (sc, pct) => `أعلى درجة: ${sc} (${pct}%)`,
+        expTabs: ["1. السقوط الحر", "2. قانون أوم", "3. المجال الكهربي", "حيل الآلة"]
+      }
+    };
+
+    const GUIDE = {
+      ff: {
+        ar: [
+          {
+            cls: "",
+            title: "الهدف والتعريف (Objective & Definition)",
+            items: [
+              "<strong>الهدف:</strong> تعيين عجلة الجاذبية الأرضية (g = 9.8 m/s²).",
+              "<strong>السقوط الحر (Free Fall):</strong> حركة جسم تحت تأثير <strong>الجاذبية الأرضية فقط</strong> (بدون مقاومة هواء).",
+              "<strong>أمثلة من السلايدات:</strong> قفز الـ Bungee (<strong>لحد ما الحبل يشد</strong>)، والقفز المظلي Skydiving (<strong>قبل ما مقاومة الهواء تزيد</strong>)."
+            ]
+          },
+          {
+            cls: "",
+            title: "الجهاز الحقيقي (Real Lab Apparatus)",
+            items: [
+              "<strong>المغناطيس الكهربي (Electromagnet):</strong> يمسك الكرة ثم يفلتها من السكون (v₀ = 0).",
+              "<strong>البوابة الضوئية الأولى (First light gate):</strong> تشغّل التايمر (starts the timer).",
+              "<strong>البوابة الضوئية التانية (Second light gate):</strong> توقف التايمر (stops the timer).",
+              "نسجل المسافة (y أو h) والزمن (t)، ثم نحسب t² لكل قراءة."
+            ]
+          },
+          {
+            cls: "calc",
+            title: "القوانين والرسم البياني (Equations & Slope)",
+            formula: "y = ½ g t²   |   slope = Δy / Δ(t²) = g / 2   |   g = 2 × slope",
+            items: [
+              "معادلات الحركة للأعلى (a = −g): vf = vi − g·t | Δy = vi·t − ½g·t² | vf² = vi² − 2g·Δy.",
+              "نرسم <strong>y (بالمتر)</strong> على الرأسي مع <strong>t² (بـ s²)</strong> على الأفقي ← يطلع <strong>خط مستقيم بيمر بنقطة الأصل</strong>.",
+              "كل ثانية سقوط من السكون، السرعة بتزيد 9.8 m/s (t=1 → 9.8 | t=2 → 19.6 | t=3 → 29.4 | t=4 → 39.2 | t=5 → 49.0)."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "أشهر فخاخ الامتحان (MCQ Traps)",
+            items: [
+              "السقوط الحر <strong>مش</strong> معناه نازل لتحت بس! الكرة المرمية لفوق أو لتحت تعتبر Free Fall برضو.",
+              "أول ما تشوف <strong>slope = رقم</strong> في Free Fall، اضربه في <strong>2</strong> عشان تجيب g!",
+              "وحدة g هي <strong>m/s²</strong> (مش m/s)."
+            ]
+          }
+        ],
+        en: [
+          {
+            cls: "",
+            title: "Objective & Definition",
+            items: [
+              "<strong>Objective:</strong> Determine acceleration due to gravity (g ≈ 9.8 m/s²).",
+              "<strong>Free Fall:</strong> Motion under the effect of <strong>gravitational force only</strong>.",
+              "<strong>Examples:</strong> Bungee jumping (<strong>until the cord tightens</strong>) and skydiving (<strong>before air resistance builds up</strong>)."
+            ]
+          },
+          {
+            cls: "",
+            title: "Real Lab Apparatus",
+            items: [
+              "<strong>Electromagnet:</strong> Holds and releases the ball from rest (v₀ = 0).",
+              "<strong>First light gate:</strong> Starts the timer.",
+              "<strong>Second light gate:</strong> Stops the timer.",
+              "Record height y (or h) and time t, then compute t²."
+            ]
+          },
+          {
+            cls: "calc",
+            title: "Equations, Graph & Slope",
+            formula: "y = ½ g t²   |   slope = Δy / Δ(t²) = g / 2   |   g = 2 × slope",
+            items: [
+              "Upward positive (a = −g): vf = vi − g·t | Δy = vi·t − ½g·t² | vf² = vi² − 2g·Δy.",
+              "Plot <strong>y (m)</strong> vs. <strong>t² (s²)</strong> to get a <strong>straight line through the origin</strong> (instead of a curve with t).",
+              "Speed from rest: t=1→9.8, t=2→19.6, t=3→29.4, t=4→39.2, t=5→49.0 m/s."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "Common MCQ Traps",
+            items: [
+              "Free fall does NOT mean falling downward only — thrown upward/downward count too.",
+              "Always multiply the y–t² slope by <strong>2</strong> to obtain g.",
+              "Unit of g is <strong>m/s²</strong> (not m/s)."
+            ]
+          }
+        ]
+      },
+      ohm: {
+        ar: [
+          {
+            cls: "",
+            title: "الهدف والقانون (Objective & Statement)",
+            items: [
+              "تحقيق قانون أوم، تعيين مقاومة مجهولة، وإيجاد المقاومة المكافئة في التوالي والتوازي.",
+              "التيار (I) يتناسب طردياً مع الجهد (V) <strong>عند ثبات درجة الحرارة (constant temperature)</strong>."
+            ],
+            formula: "V = I × R   |   slope = ΔV / ΔI = R"
+          },
+          {
+            cls: "",
+            title: "الجدول الذهبي: التعريفات والوحدات",
+            table: [
+              ["Electric Current (I)", "كمية الشحنة المارة في الثانية", "Ampere (A) = C/s"],
+              ["Voltage / Potential Diff (V)", "الشغل المبذول لنقل كولوم بين نقطتين", "Volt (V)"],
+              ["Resistance (R)", "درجة ممانعة المادة لمرور التيار", "Ohm (Ω)"]
+            ]
+          },
+          {
+            cls: "calc",
+            title: "التوالي والتوازي ونسبة الخطأ",
+            formula: "Series: R = R1 + R2   |   Parallel (2): R1×R2/(R1+R2)   |   (3): 1/RT = 1/R1+1/R2+1/R3",
+            items: [
+              "نسبة الخطأ: <strong>Error = |R_th − R_cal| ÷ R_th × 100%</strong>.",
+              "التوصيل على التوازي <strong>دايماً</strong> بيطلع مقاومة مكافئة <strong>أصغر</strong> من أصغر مقاومة."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "أشهر فخاخ الامتحان (MCQ Traps)",
+            items: [
+              "<strong>Voltmeter = Parallel (توازي)</strong> — <strong>Ammeter = Series (توالي)</strong>.",
+              "في رسمة V (رأسي) مع I (أفقي)، الميل هو <strong>R مباشرة</strong> (مفيش ضرب في 2 هنا!).",
+              "في نسبة الخطأ بنقسم دايماً على <strong>R_th (النظري)</strong> وبنشيل الإشارة السالبة."
+            ]
+          }
+        ],
+        en: [
+          {
+            cls: "",
+            title: "Objective & Statement",
+            items: [
+              "Verify Ohm's law, determine an unknown resistance, and find equivalent resistance in series/parallel.",
+              "Current (I) is directly proportional to voltage (V) <strong>at constant temperature</strong>."
+            ],
+            formula: "V = I × R   |   slope = ΔV / ΔI = R"
+          },
+          {
+            cls: "",
+            title: "Definitions & Units Table",
+            table: [
+              ["Electric Current (I)", "Charge passing per second", "Ampere (A) = C/s"],
+              ["Voltage / Potential Diff (V)", "Work done to move a coulomb", "Volt (V)"],
+              ["Resistance (R)", "Opposition to electric current", "Ohm (Ω)"]
+            ]
+          },
+          {
+            cls: "calc",
+            title: "Series, Parallel & Percentage Error",
+            formula: "Series: R = R1 + R2   |   Parallel (2): R1×R2/(R1+R2)   |   (3): 1/RT = 1/R1+1/R2+1/R3",
+            items: [
+              "Percentage Error: <strong>Error = |R_th − R_cal| ÷ R_th × 100%</strong>.",
+              "Parallel equivalent resistance is <strong>always smaller</strong> than the smallest individual resistor."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "Common MCQ Traps",
+            items: [
+              "<strong>Voltmeter = Parallel</strong> | <strong>Ammeter = Series</strong>.",
+              "On a V (y) vs I (x) graph, slope = <strong>R directly</strong> (do NOT multiply by 2).",
+              "Always divide by <strong>R_th (theoretical)</strong> and keep % error positive."
+            ]
+          }
+        ]
+      },
+      ef: {
+        ar: [
+          {
+            cls: "",
+            title: "الفكرة والهدف (Objective & PhET Lab)",
+            items: [
+              "حساب شدة المجال الكهربي (E) عند مسافات مختلفة بالقانون، والتأكد من النتيجة باستخدام الـ <strong>Sensor</strong> على موقع المحاكاة PhET.",
+              "الثابت كولوم: <strong>k = 9 × 10⁹ N·m²/C²</strong>.",
+              "وحدة شدة المجال: <strong>N/C</strong> وهي نفسها <strong>V/m</strong>."
+            ],
+            formula: "E = (k × q) / r²   →   For nC: E = (9 × q_nC) / r_m²"
+          },
+          {
+            cls: "calc",
+            title: "اتجاه خطوط المجال والعلاقة مع المسافة",
+            items: [
+              "حول الشحنة <strong>الموجبة (+)</strong>: الأسهم <strong>خارجة لبرا (outward)</strong>.",
+              "حول الشحنة <strong>السالبة (−)</strong>: الأسهم <strong>داخلة لجوه (inward)</strong>.",
+              "لو <strong>الشحنة q</strong> زادت للضعف ← المجال يزيد للضعف (2E).",
+              "لو <strong>المسافة r</strong> زادت للضعف ← المجال يقل للربع (E/4)."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "أشهر فخاخ الامتحان (MCQ Traps)",
+            items: [
+              "<strong>1 nC = 1 × 10⁻⁹ C</strong> — بتلغي 10⁹ بتاعت k فالبسط بيبقى <strong>9 × رقم الشحنة</strong> بس!",
+              "لو المسافة مكتوبة بـ <strong>cm</strong> ← اقسم على <strong>100</strong> الأول.",
+              "لو المسافة مكتوبة بـ <strong>m</strong> ← <strong>سيبها زي ما هي</strong> ومتقسمش!"
+            ]
+          }
+        ],
+        en: [
+          {
+            cls: "",
+            title: "Objective & PhET Lab",
+            items: [
+              "Calculate electric field magnitude (E) at various distances and verify it using the <strong>E-field sensor</strong> in PhET.",
+              "Coulomb's constant: <strong>k = 9 × 10⁹ N·m²/C²</strong>.",
+              "Unit of electric field: <strong>N/C</strong> (equivalent to <strong>V/m</strong>)."
+            ],
+            formula: "E = (k × q) / r²   →   For nC: E = (9 × q_nC) / r_m²"
+          },
+          {
+            cls: "calc",
+            title: "Field Direction & Relationships",
+            items: [
+              "Around a <strong>positive (+)</strong> charge: field lines point <strong>outward</strong>.",
+              "Around a <strong>negative (−)</strong> charge: field lines point <strong>inward</strong>.",
+              "If <strong>charge q doubles</strong> (same r) → E doubles (2E).",
+              "If <strong>distance r doubles</strong> → E drops to one-fourth (1/4)."
+            ]
+          },
+          {
+            cls: "trap",
+            title: "Common MCQ Traps",
+            items: [
+              "<strong>1 nC = 1 × 10⁻⁹ C</strong> cancels 10⁹ in k, leaving <strong>9 × q(nC)</strong> on top.",
+              "Distance in <strong>cm</strong> → divide by <strong>100</strong> first.",
+              "Distance already in <strong>m</strong> → do NOT divide by 100!"
+            ]
+          }
+        ]
+      },
+      calc: {
+        ar: [
+          {
+            cls: "calc",
+            title: "وصفة الآلة 1: نسبة الخطأ (Percentage Error)",
+            items: [
+              "1) اطرح <strong>الكبير ناقص الصغير</strong> ودوس = (عشان الناتج يبقى موجب دايماً).",
+              "2) اقسم الناتج على <strong>الرقم النظري (R_th أو g_th)</strong> ودوس =.",
+              "3) اضرب في <strong>100</strong> ← ده الناتج بالنسبة المئوية (%)."
+            ],
+            formula: "Example: R_th=50, R_cal=45 → (50−45) ÷ 50 × 100 = 10%"
+          },
+          {
+            cls: "calc",
+            title: "وصفة الآلة 2: المجال الكهربي (E = kq/r²)",
+            items: [
+              "1) لو المسافة بـ cm اقسمها على 100 (مثلاً 50 cm → 0.5 m).",
+              "2) اضرب المسافة في نفسها ودوس = (0.5 × 0.5 = 0.25).",
+              "3) اقسم (9 × رقم الشحنة بالـ nC) على الرقم اللي طلع (9 ÷ 0.25 = 36 V/m)."
+            ],
+            formula: "Example: q=2 nC, d=200 cm → (9×2) ÷ (2×2) = 18 ÷ 4 = 4.5 V/m"
+          },
+          {
+            cls: "trap",
+            title: "وصفة الآلة 3: 3 مقاومات توازي (Parallel)",
+            items: [
+              "احسب 1/R1 + 1/R2 + 1/R3 الأول، وبعدين <strong>اقلب الناتج</strong> (اضغط زرار 1/x أو اقسم 1 ÷ الناتج)."
+            ],
+            formula: "Example: 6Ω, 6Ω, 6Ω → 1/6+1/6+1/6 = 3/6 = 0.5 → 1 ÷ 0.5 = 2 Ω"
+          }
+        ],
+        en: [
+          {
+            cls: "calc",
+            title: "Recipe 1: Percentage Error",
+            items: [
+              "1) Subtract <strong>larger − smaller</strong> and press = (always positive).",
+              "2) Divide by the <strong>theoretical value (R_th or g_th)</strong> and press =.",
+              "3) Multiply by <strong>100</strong> to get %."
+            ],
+            formula: "Example: R_th=50, R_cal=45 → (50−45) ÷ 50 × 100 = 10%"
+          },
+          {
+            cls: "calc",
+            title: "Recipe 2: Electric Field (E = kq/r²)",
+            items: [
+              "1) If distance is in cm, divide by 100 (e.g., 50 cm → 0.5 m).",
+              "2) Square the distance in meters (0.5 × 0.5 = 0.25).",
+              "3) Divide (9 × q in nC) by that number (9 ÷ 0.25 = 36 V/m)."
+            ],
+            formula: "Example: q=2 nC, d=200 cm → (9×2) ÷ (2×2) = 18 ÷ 4 = 4.5 V/m"
+          },
+          {
+            cls: "trap",
+            title: "Recipe 3: 3 Resistors in Parallel",
+            items: [
+              "Sum 1/R1 + 1/R2 + 1/R3 first, then <strong>invert</strong> the result (1 ÷ sum)."
+            ],
+            formula: "Example: 6Ω, 6Ω, 6Ω → 1/6+1/6+1/6 = 3/6 = 0.5 → 1 ÷ 0.5 = 2 Ω"
+          }
+        ]
+      }
+    };
+
+    const BANK = {
+      freefall: [
+        { topic: "Free Fall", q: "What is the main objective of the Free Fall lab experiment?", qAr: "إيه الهدف الرئيسي من تجربة السقوط الحر؟", options: ["Measure the resistance of a wire", "Measure the acceleration due to gravity (g)", "Measure the electric field strength", "Verify Ohm's law"], optsAr: ["قياس مقاومة سلك", "قياس عجلة الجاذبية الأرضية (g)", "قياس شدة المجال الكهربي", "تحقيق قانون أوم"], ans: 1, hint: "هدف التجربة قياس عجلة الجاذبية g.", expAr: "الهدف من التجربة هو قياس عجلة الجاذبية الأرضية g (القيمة الحقيقية تقريباً 9.8 m/s²).", expEn: "The Free Fall lab aims to determine the acceleration due to gravity g (accepted value ≈ 9.8 m/s²)." },
+        { topic: "Free Fall", q: "Which of the following is NOT considered free fall motion?", qAr: "أنهي حالة من دول مش سقوط حر؟", options: ["A ball released from rest under gravity only", "A ball thrown straight upward under gravity only", "A ball thrown straight downward under gravity only", "A skydiver after air resistance builds up strongly"], optsAr: ["كرة سيبتها من السكون تحت الجاذبية فقط", "كرة رميتها لفوق تحت الجاذبية فقط", "كرة رميتها لتحت تحت الجاذبية فقط", "مظلّي بعد ما مقاومة الهواء تكبر جداً"], ans: 3, hint: "السقوط الحر = جاذبية فقط بدون قوى تانية.", expAr: "أول ما مقاومة الهواء تكبر، بقى في قوة تانية غير الجاذبية فمش سقوط حر.", expEn: "Free fall requires gravity only; strong air resistance adds a second force." },
+        { topic: "Free Fall", q: "Free fall motion applies to objects that are:", qAr: "السقوط الحر بينطبق على الأجسام اللي:", options: ["Released from rest only", "Falling downward only", "Released from rest, thrown upward, or thrown downward under gravity only", "Moving at constant velocity"], optsAr: ["بتسقط من السكون فقط", "نازلة لتحت فقط", "من السكون أو مرمية لفوق أو لتحت تحت الجاذبية فقط", "بتتحرك بسرعة ثابتة"], ans: 2, hint: "السقوط الحر مش معناه نازل لتحت بس!", expAr: "كل الحالات (سكون، رمي لأعلى، رمي لأسفل) سقوط حر طالما الجاذبية فقط بتأثر.", expEn: "All three cases are free fall as long as gravity is the only acting force." },
+        { topic: "Free Fall", q: "Bungee jumping is considered free fall:", qAr: "قفز الـ Bungee يُعتبر سقوط حر:", options: ["Throughout the entire jump", "Until the cord tightens", "Only after bouncing back up", "Never"], optsAr: ["طول القفزة كلها", "لحد ما الحبل يشد", "بعد ما يرتد لفوق فقط", "أبداً"], ans: 1, hint: "أول ما الحبل يشد بيبقى فيه قوة شد غير الجاذبية.", expAr: "في البداية الجاذبية بس بتأثر، ولحد ما الحبل يشد بيكون سقوط حر (مذكورة في سلايد 4).", expEn: "Bungee jumping is free fall only until the cord tightens and applies an upward force." },
+        { topic: "Free Fall", q: "What is the accepted value of the acceleration due to gravity (g) on Earth?", qAr: "القيمة الحقيقية لعجلة الجاذبية الأرضية g هي:", options: ["4.9 m/s²", "9.8 m/s²", "19.6 m/s²", "9.8 m/s"], optsAr: ["4.9 m/s²", "9.8 m/s²", "19.6 m/s²", "9.8 m/s"], ans: 1, hint: "ركز في الرقم والوحدة معاً.", expAr: "عجلة الجاذبية 9.8 m/s² (الاختيار D وحدته m/s ودي سرعة مش عجلة).", expEn: "g = 9.8 m/s². Option D has speed units (m/s), not acceleration." },
+        { topic: "Free Fall", q: "A ball is dropped from rest (v₀ = 0) with g = 9.8 m/s². What is its speed after t = 4 s?", qAr: "كرة سقطت من السكون، سرعتها كام بعد 4 ثواني؟", options: ["9.8 m/s", "19.6 m/s", "29.4 m/s", "39.2 m/s"], optsAr: ["9.8 m/s", "19.6 m/s", "29.4 m/s", "39.2 m/s"], ans: 3, hint: "اضرب 4 × 9.8.", expAr: "كل ثانية السرعة بتزيد 9.8 m/s: إذن 4 × 9.8 = 39.2 m/s.", expEn: "Speed increases by 9.8 m/s each second: 4 × 9.8 = 39.2 m/s." },
+        { topic: "Free Fall", q: "If a ball is dropped from rest, what is its speed after t = 5 s?", qAr: "لو كرة سقطت من السكون، سرعتها كام بعد 5 ثواني؟", options: ["29.4 m/s", "39.2 m/s", "49.0 m/s", "58.8 m/s"], optsAr: ["29.4 m/s", "39.2 m/s", "49.0 m/s", "58.8 m/s"], ans: 2, hint: "اضرب 5 × 9.8.", expAr: "بعد 5 ثواني: 5 × 9.8 = 49.0 m/s.", expEn: "5 × 9.8 = 49.0 m/s." },
+        { topic: "Free Fall", q: "In the real free-fall apparatus, which component holds and then releases the ball?", qAr: "في جهاز المعمل، إيه الجزء اللي بيمسك الكرة ويفلتها؟", options: ["First light gate", "Electromagnet", "Second light gate", "Digital timer"], optsAr: ["البوابة الضوئية الأولى", "المغناطيس الكهربي", "البوابة الضوئية التانية", "التايمر الرقمي"], ans: 1, hint: "موجود فوق خالص في الجهاز.", expAr: "المغناطيس الكهربي (Electromagnet) هو اللي بيفلت الكرة من السكون.", expEn: "The electromagnet holds and releases the ball from rest." },
+        { topic: "Free Fall", q: "What is the role of the first and second light gates?", qAr: "إيه دور البوابة الضوئية الأولى والتانية؟", options: ["First releases the ball; second measures mass", "First starts the timer; second stops the timer", "First stops the timer; second starts the timer", "Both measure the height"], optsAr: ["الأولى تفلت الكرة والتانية تقيس الكتلة", "الأولى تشغّل التايمر والتانية توقفه", "الأولى توقف التايمر والتانية تشغّله", "الاتنين بيقيسوا الارتفاع"], ans: 1, hint: "الكرة بتقع من فوق لتحت.", expAr: "الأولى تشغّل التايمر والتانية توقفه عشان نقيس زمن السقوط t.", expEn: "The first gate starts the timer and the second gate stops it." },
+        { topic: "Free Fall", q: "Taking upward as positive (a = −g), which equation gives final velocity (vf)?", qAr: "لو الاتجاه لفوق موجب (a = −g)، أنهي معادلة هي معادلة السرعة النهائية؟", options: ["vf = vi + g t", "vf = vi − g t", "vf = vi − ½ g t²", "vf² = vi² − g Δy"], optsAr: ["vf = vi + g t", "vf = vi − g t", "vf = vi − ½ g t²", "vf² = vi² − g Δy"], ans: 1, hint: "شيل a وحط مكانها −g في vf = vi + at.", expAr: "معادلة السرعة تصبح vf = vi − g t.", expEn: "Replacing a with −g in vf = vi + at gives vf = vi − gt." },
+        { topic: "Free Fall", q: "Taking upward as positive (a = −g), which equation gives displacement (Δy)?", qAr: "لو الاتجاه لفوق موجب (a = −g)، أنهي معادلة هي معادلة الإزاحة Δy؟", options: ["Δy = vi t + ½ g t²", "Δy = vi t − ½ g t²", "Δy = vi − g t", "Δy = 2 g t²"], optsAr: ["Δy = vi t + ½ g t²", "Δy = vi t − ½ g t²", "Δy = vi − g t", "Δy = 2 g t²"], ans: 1, hint: "شيل a وحط −g في Δx = vi t + ½ a t².", expAr: "تتحول المعادلة إلى Δy = vi t − ½ g t² (موجودة في سلايد 7).", expEn: "Substituting a = −g into Δx = vit + ½at² gives Δy = vit − ½gt²." },
+        { topic: "Free Fall", q: "Why do we plot y against t² instead of y against t?", qAr: "ليه بنرسم y مع t² بدل y مع t؟", options: ["To get a straight line through the origin", "To eliminate gravity", "Because time cannot be plotted directly", "Because t² makes slope equal to g directly"], optsAr: ["عشان يطلع خط مستقيم بيمر بنقطة الأصل", "عشان نلغي الجاذبية", "عشان الزمن مبيترسمش", "عشان الميل يساوي g مباشرة"], ans: 0, hint: "رسم y مع t بيطلع منحنى (curve).", expAr: "لأن y = ½gt²، رسم y مع t² بيطلع خط مستقيم سهل نجيب ميله.", expEn: "Plotting y vs t² linearizes y = ½gt² into a straight line through the origin." },
+        { topic: "Free Fall", q: "In the y–t² graph, if the slope equals 5, what is the calculated value of g?", qAr: "في رسمة y مع t²، لو الـ slope = 5 يبقى g كام؟", options: ["2.5 m/s²", "5 m/s²", "10 m/s²", "25 m/s²"], optsAr: ["2.5 m/s²", "5 m/s²", "10 m/s²", "25 m/s²"], ans: 2, hint: "g = 2 × slope.", expAr: "لأن slope = g/2، فإن g = 2 × 5 = 10 m/s².", expEn: "Since slope = g/2, we get g = 2 × 5 = 10 m/s²." },
+        { topic: "Free Fall", q: "For points (t₁² = 12.25 s², y₁ = 60 m) and (t₂² = 20.25 s², y₂ = 100 m), the slope is:", qAr: "احسب الميل من النقطتين (12.25, 60) و(20.25, 100):", options: ["4", "5", "8", "10"], optsAr: ["4", "5", "8", "10"], ans: 1, hint: "slope = (y₂ − y₁) ÷ (t₂² − t₁²).", expAr: "(100 − 60) ÷ (20.25 − 12.25) = 40 ÷ 8 = 5.", expEn: "(100 − 60) / (20.25 − 12.25) = 40 / 8 = 5." },
+        { topic: "Free Fall", q: "For a ball released from rest (y₀ = 0, v₀ = 0), its downward position y(t) is:", qAr: "لكرة سقطت من السكون، معادلة المسافة y(t) هي:", options: ["y = g t", "y = ½ g t²", "y = g t²", "y = 2 g t"], optsAr: ["y = g t", "y = ½ g t²", "y = g t²", "y = 2 g t"], ans: 1, hint: "أشهر معادلة في تجربة Free Fall.", expAr: "لما v₀ = 0 و y₀ = 0 بتبقى المعادلة y = ½ g t².", expEn: "With y₀ = 0 and v₀ = 0, y = ½ g t²." },
+        { topic: "Free Fall", q: "A ball dropped from rest falls for t = 1 s (g = 9.8 m/s²). What distance y does it fall?", qAr: "كرة سقطت من السكون لمدة 1 ثانية، قطعت مسافة y كام؟", options: ["4.9 m", "9.8 m", "19.6 m", "2.45 m"], optsAr: ["4.9 m", "9.8 m", "19.6 m", "2.45 m"], ans: 0, hint: "عوض في y = ½ × 9.8 × 1².", expAr: "y = ½ × 9.8 × 1 = 4.9 m.", expEn: "y = ½ × 9.8 × 1² = 4.9 m." },
+        { topic: "Free Fall", q: "A ball dropped from rest falls for t = 2 s (g = 9.8 m/s²). What distance y does it fall?", qAr: "كرة سقطت من السكون لمدة 2 ثانية، قطعت مسافة y كام؟", options: ["9.8 m", "19.6 m", "29.4 m", "39.2 m"], optsAr: ["9.8 m", "19.6 m", "29.4 m", "39.2 m"], ans: 1, hint: "y = ½ × 9.8 × 2² = ½ × 9.8 × 4.", expAr: "y = 2 × 9.8 = 19.6 m.", expEn: "y = ½ × 9.8 × 4 = 19.6 m." },
+        { topic: "Free Fall", q: "Taking upward as positive (a = −g), which equation relates vf, vi, g, and Δy?", qAr: "لو الاتجاه لفوق موجب، أنهي معادلة بتربط vf و vi و g و Δy؟", options: ["vf² = vi² + 2 g Δy", "vf² = vi² − 2 g Δy", "vf² = vi² − g Δy", "vf = vi² − 2 g Δy"], optsAr: ["vf² = vi² + 2 g Δy", "vf² = vi² − 2 g Δy", "vf² = vi² − g Δy", "vf = vi² − 2 g Δy"], ans: 1, hint: "شيل a وحط −g في vf² = vi² + 2aΔx.", expAr: "تتحول المعادلة إلى vf² = vi² − 2 g Δy (سلايد 7).", expEn: "Replacing a with −g gives vf² = vi² − 2 g Δy." },
+        { topic: "Free Fall", q: "In the lab data table, if the measured time is t = 2.8 s, what is t²?", qAr: "في جدول التجربة، لو الزمن t = 2.8 s يبقى t² كام؟", options: ["5.6 s²", "7.84 s²", "8.4 s²", "9.6 s²"], optsAr: ["5.6 s²", "7.84 s²", "8.4 s²", "9.6 s²"], ans: 1, hint: "اضرب 2.8 × 2.8 على الآلة.", expAr: "2.8 × 2.8 = 7.84 s² (موجودة في سلايد 12).", expEn: "(2.8)² = 7.84 s²." },
+        { topic: "Free Fall", q: "If the slope of a y–t² graph is 4.9, what is the measured value of g?", qAr: "لو الـ slope في رسمة y مع t² طلع 4.9، يبقى g كام؟", options: ["2.45 m/s²", "4.9 m/s²", "9.8 m/s²", "19.6 m/s²"], optsAr: ["2.45 m/s²", "4.9 m/s²", "9.8 m/s²", "19.6 m/s²"], ans: 2, hint: "اضرب الـ slope في 2.", expAr: "g = 2 × 4.9 = 9.8 m/s².", expEn: "g = 2 × slope = 2 × 4.9 = 9.8 m/s²." },
+        { topic: "Free Fall", q: "If the slope of a y–t² graph is 5.1, what is the measured value of g?", qAr: "لو الـ slope في رسمة y مع t² طلع 5.1، يبقى g كام؟", options: ["5.1 m/s²", "10.2 m/s²", "2.55 m/s²", "20.4 m/s²"], optsAr: ["5.1 m/s²", "10.2 m/s²", "2.55 m/s²", "20.4 m/s²"], ans: 1, hint: "g = 2 × 5.1.", expAr: "g = 2 × 5.1 = 10.2 m/s².", expEn: "g = 2 × 5.1 = 10.2 m/s²." },
+        { topic: "Free Fall", q: "During free fall near Earth's surface, what happens to acceleration (g) and speed (v)?", qAr: "أثناء السقوط الحر، إيه اللي بيحصل للعجلة g وللسرعة v؟", options: ["Both decrease", "g decreases, v increases", "g stays constant, v increases", "Both stay constant"], optsAr: ["الاتنين بيقلوا", "g بتقل و v بتزيد", "g ثابتة و v بتزيد", "الاتنين ثابتين"], ans: 2, hint: "الجاذبية ثابتة تقريباً عند 9.8 m/s².", expAr: "عجلة الجاذبية g ثابتة (9.8 m/s²) لكن سرعة الكرة بتزيد كل ثانية.", expEn: "Gravity g remains constant (≈9.8 m/s²) while speed increases every second." }
+      ],
+      ohm: [
+        { topic: "Ohm's Law", q: "According to Ohm's law, current (I) is directly proportional to voltage (V) at:", qAr: "قانون أوم بيتحقق عند ثبات:", options: ["Constant resistance only", "Constant temperature", "Zero voltage", "Increasing temperature"], optsAr: ["المقاومة فقط", "درجة الحرارة", "جهد صفر", "زيادة الحرارة"], ans: 1, hint: "شرط أساسي في نص قانون أوم.", expAr: "قانون أوم يتحقق عند ثبات درجة الحرارة (constant temperature).", expEn: "Ohm's law holds true at constant temperature." },
+        { topic: "Ohm's Law", q: "Which quantity is 'the work done to move a coulomb from one point to another'?", qAr: "الشغل المبذول لنقل كولوم من نقطة لأخرى هو تعريف:", options: ["Electric current", "Resistance", "Potential difference (Voltage)", "Power"], optsAr: ["التيار الكهربي", "المقاومة", "فرق الجهد (الفولت)", "القدرة"], ans: 2, hint: "وحدته Volt.", expAr: "ده تعريف فرق الجهد (Voltage) ووحدته Volt (V).", expEn: "That is the definition of potential difference / voltage (Volt)." },
+        { topic: "Ohm's Law", q: "Which quantity is 'the degree of opposition to the passage of electric current'?", qAr: "درجة ممانعة المادة لمرور التيار الكهربي هي:", options: ["Voltage", "Current", "Charge", "Resistance"], optsAr: ["الجهد", "التيار", "الشحنة", "المقاومة"], ans: 3, hint: "وحدتها Ohm (Ω).", expAr: "ده تعريف المقاومة الكهربية (Resistance).", expEn: "That is the definition of resistance (Ohm, Ω)." },
+        { topic: "Ohm's Law", q: "The unit of electric current is the Ampere (A), which equals:", qAr: "وحدة التيار (Ampere) بتساوي:", options: ["C · s", "C / s", "V / C", "J / s"], optsAr: ["C · s", "C / s", "V / C", "J / s"], ans: 1, hint: "شحنة ÷ زمن.", expAr: "الأمبير = كولوم ÷ ثانية (C/s).", expEn: "1 Ampere = 1 Coulomb per second (C/s)." },
+        { topic: "Ohm's Law", q: "How is the voltmeter connected to measure voltage across a resistor?", qAr: "الفولتميتر بيتوصل في الدائرة إزاي؟", options: ["In series", "In parallel", "Outside the circuit", "Instead of the battery"], optsAr: ["توالي", "توازي", "خارج الدائرة", "بدل البطارية"], ans: 1, hint: "الفولتميتر غير الأميتر.", expAr: "الفولتميتر بيتوصل توازي (Parallel) مع المقاومة.", expEn: "A voltmeter is always connected in parallel across the component." },
+        { topic: "Ohm's Law", q: "How is the ammeter connected in a circuit to measure current?", qAr: "الأميتر بيتوصل في الدائرة إزاي؟", options: ["In parallel", "In series", "Across the voltmeter", "Not connected"], optsAr: ["توازي", "توالي", "مع الفولتميتر", "مش متوصل"], ans: 1, hint: "الأميتر بيمر فيه نفس التيار.", expAr: "الأميتر بيتوصل توالي (Series) في الدائرة.", expEn: "An ammeter is always connected in series in the circuit." },
+        { topic: "Ohm's Law", q: "On a V (y-axis) vs. I (x-axis) graph, the slope equals:", qAr: "في رسمة V مع I، الـ slope يساوي:", options: ["R / 2", "2R", "R", "1 / R"], optsAr: ["R / 2", "2R", "R", "1 / R"], ans: 2, hint: "ΔV ÷ ΔI = ?", expAr: "الميل بيساوي المقاومة R مباشرة (مفيش ضرب في 2 هنا).", expEn: "Slope = ΔV / ΔI = R directly." },
+        { topic: "Ohm's Law", q: "Two points on a V–I graph are (0.5 A, 5 V) and (1.5 A, 15 V). What is R?", qAr: "احسب المقاومة R من النقطتين (0.5 A, 5 V) و(1.5 A, 15 V):", options: ["5 Ω", "10 Ω", "15 Ω", "20 Ω"], optsAr: ["5 Ω", "10 Ω", "15 Ω", "20 Ω"], ans: 1, hint: "(V₂ − V₁) ÷ (I₂ − I₁).", expAr: "(15 − 5) ÷ (1.5 − 0.5) = 10 ÷ 1 = 10 Ω.", expEn: "(15 − 5) / (1.5 − 0.5) = 10 Ω." },
+        { topic: "Ohm's Law", q: "Two resistors R₁ = 20 Ω and R₂ = 30 Ω are in series. What is R_theo?", qAr: "مقاومتين 20 Ω و30 Ω توالي (series)، المقاومة الكلية كام؟", options: ["12 Ω", "25 Ω", "50 Ω", "600 Ω"], optsAr: ["12 Ω", "25 Ω", "50 Ω", "600 Ω"], ans: 2, hint: "توالي = جمع.", expAr: "20 + 30 = 50 Ω.", expEn: "In series, R_theo = 20 + 30 = 50 Ω." },
+        { topic: "Ohm's Law", q: "Two resistors R₁ = 10 Ω and R₂ = 10 Ω are in parallel. What is R_theo?", qAr: "مقاومتين 10 Ω و10 Ω توازي (parallel)، المقاومة الكلية كام؟", options: ["5 Ω", "10 Ω", "20 Ω", "100 Ω"], optsAr: ["5 Ω", "10 Ω", "20 Ω", "100 Ω"], ans: 0, hint: "ضربهم ÷ جمعهم.", expAr: "(10 × 10) ÷ (10 + 10) = 100 ÷ 20 = 5 Ω.", expEn: "(10 × 10) / (10 + 10) = 5 Ω." },
+        { topic: "Ohm's Law", q: "Three resistors R₁ = 6 Ω, R₂ = 6 Ω, R₃ = 6 Ω are in parallel. What is RT?", qAr: "3 مقاومات 6 Ω توازي، المقاومة الكلية RT كام؟", options: ["18 Ω", "6 Ω", "3 Ω", "2 Ω"], optsAr: ["18 Ω", "6 Ω", "3 Ω", "2 Ω"], ans: 3, hint: "1/RT = 1/6 + 1/6 + 1/6 وبعدين اقلب الكسر.", expAr: "1/RT = 3/6 = 0.5 ← RT = 1 ÷ 0.5 = 2 Ω.", expEn: "1/RT = 3/6 = 1/2, so RT = 2 Ω." },
+        { topic: "Ohm's Law", q: "Which connection always gives a SMALLER equivalent resistance than any single resistor?", qAr: "أنهي توصيل بيدي دايماً مقاومة كلية أصغر من أي مقاومة لوحدها؟", options: ["Series", "Parallel", "Both equally", "Depends on voltage"], optsAr: ["توالي", "توازي", "الاتنين زي بعض", "حسب الفولت"], ans: 1, hint: "افتكر 10 Ω و10 Ω طلعوا 5 Ω!", expAr: "التوازي (Parallel) بيفتح مسارات أكتر للتيار فالمقاومة الكلية بتصغر.", expEn: "Parallel connections always produce a smaller equivalent resistance than the smallest branch." },
+        { topic: "Ohm's Law", q: "In the percentage error formula, which value is placed in the denominator (bottom)?", qAr: "في قانون نسبة الخطأ، أنهي قيمة بتتحط تحت في المقام؟", options: ["R_cal", "R_th (theoretical)", "R_th + R_cal", "100"], optsAr: ["R_cal (المحسوبة)", "R_th (النظري)", "مجموعهم", "100"], ans: 1, hint: "بنقسم الفرق على القيمة الحقيقية/النظري.", expAr: "المقام دايماً هو القيمة النظري R_th.", expEn: "Always divide the difference by the theoretical value R_th." },
+        { topic: "Ohm's Law", q: "If R_th = 100 Ω and R_cal = 92 Ω, what is the percentage error?", qAr: "لو R_th = 100 Ω و R_cal = 92 Ω، نسبة الخطأ كام؟", options: ["4%", "8%", "12%", "92%"], optsAr: ["4%", "8%", "12%", "92%"], ans: 1, hint: "(100 − 92) ÷ 100 × 100.", expAr: "8 ÷ 100 × 100 = 8%.", expEn: "(100 − 92) / 100 × 100 = 8%." },
+        { topic: "Ohm's Law", q: "Using Ohm's law (V = I × R), if I = 2 A and R = 10 Ω, what is the voltage V?", qAr: "باستخدام V = I × R، لو I = 2 A و R = 10 Ω يبقى V كام؟", options: ["5 V", "12 V", "20 V", "0.2 V"], optsAr: ["5 V", "12 V", "20 V", "0.2 V"], ans: 2, hint: "اضرب التيار في المقاومة.", expAr: "V = 2 × 10 = 20 V.", expEn: "V = 2 × 10 = 20 V." },
+        { topic: "Ohm's Law", q: "If V = 12 V across a resistor R = 4 Ω, what is the current I?", qAr: "لو فرق الجهد 12 V والمقاومة 4 Ω، التيار I كام؟", options: ["3 A", "8 A", "16 A", "48 A"], optsAr: ["3 A", "8 A", "16 A", "48 A"], ans: 0, hint: "I = V ÷ R.", expAr: "I = 12 ÷ 4 = 3 A.", expEn: "I = V / R = 12 / 4 = 3 A." },
+        { topic: "Ohm's Law", q: "If V = 24 V and I = 6 A, what is the resistance R?", qAr: "لو الجهد 24 V والتيار 6 A، المقاومة R كام؟", options: ["4 Ω", "18 Ω", "30 Ω", "144 Ω"], optsAr: ["4 Ω", "18 Ω", "30 Ω", "144 Ω"], ans: 0, hint: "R = V ÷ I.", expAr: "R = 24 ÷ 6 = 4 Ω.", expEn: "R = V / I = 24 / 6 = 4 Ω." },
+        { topic: "Ohm's Law", q: "Two resistors R₁ = 100 Ω and R₂ = 100 Ω are connected in series. What is R_theo?", qAr: "مقاومتين 100 Ω و100 Ω توالي، المقاومة المكافئة كام؟", options: ["50 Ω", "100 Ω", "200 Ω", "10000 Ω"], optsAr: ["50 Ω", "100 Ω", "200 Ω", "10000 Ω"], ans: 2, hint: "في التوالي بنجمعهم.", expAr: "R_theo = 100 + 100 = 200 Ω.", expEn: "Series: 100 + 100 = 200 Ω." },
+        { topic: "Ohm's Law", q: "Two resistors R₁ = 100 Ω and R₂ = 100 Ω are connected in parallel. What is R_theo?", qAr: "مقاومتين 100 Ω و100 Ω توازي، المقاومة المكافئة كام؟", options: ["50 Ω", "100 Ω", "200 Ω", "25 Ω"], optsAr: ["50 Ω", "100 Ω", "200 Ω", "25 Ω"], ans: 0, hint: "(100 × 100) ÷ (100 + 100).", expAr: "10000 ÷ 200 = 50 Ω (لو متساويين في التوازي اقسم على عددهم!).", expEn: "(100 × 100) / (100 + 100) = 50 Ω." },
+        { topic: "Ohm's Law", q: "Two resistors R₁ = 6 Ω and R₂ = 3 Ω are connected in parallel. What is R_theo?", qAr: "مقاومتين 6 Ω و3 Ω توازي، المقاومة المكافئة كام؟", options: ["2 Ω", "4.5 Ω", "9 Ω", "18 Ω"], optsAr: ["2 Ω", "4.5 Ω", "9 Ω", "18 Ω"], ans: 0, hint: "(6 × 3) ÷ (6 + 3).", expAr: "18 ÷ 9 = 2 Ω.", expEn: "(6 × 3) / (6 + 3) = 18 / 9 = 2 Ω." },
+        { topic: "Ohm's Law", q: "On a V (y-axis) vs. I (x-axis) graph, a steeper straight line indicates:", qAr: "في رسمة V مع I، الخط الأكثر ميلاً (أقرب للرأسي) معناه:", options: ["Smaller resistance", "Larger resistance", "Zero current", "Series only"], optsAr: ["مقاومة أصغر", "مقاومة أكبر", "تيار صفر", "توصيل توالي فقط"], ans: 1, hint: "الميل = R مباشرة.", expAr: "بما إن slope = R، فكل ما الميل يكبر المقاومة بتكون أكبر.", expEn: "Since slope = R, a steeper line means a larger resistance." },
+        { topic: "Ohm's Law", q: "In the Ohm's law lab procedure, which quantity is varied from the power supply?", qAr: "في خطوات التجربة، أنهي حاجة بنغيرها من الـ power supply؟", options: ["Temperature", "Resistance", "Voltage (V)", "Time"], optsAr: ["درجة الحرارة", "المقاومة", "الجهد (V)", "الزمن"], ans: 2, hint: "بنغيرها حوالي 4 مرات أو أكتر ونسجل I.", expAr: "بنغير الجهد V من الباور سبلاي ونسجل قراءة الأميتر I.", expEn: "Voltage (V) is varied from the power supply while recording current (I)." }
+      ],
+      efield: [
+        { topic: "Electric Field", q: "What is the electric field formula for a point charge q at distance r?", qAr: "إيه قانون شدة المجال الكهربي لشحنة q على بُعد r؟", options: ["E = k q r²", "E = k q / r", "E = k q / r²", "E = q / (k r²)"], optsAr: ["E = k q r²", "E = k q / r", "E = k q / r²", "E = q / (k r²)"], ans: 2, hint: "تربيع المسافة في المقام تحت.", expAr: "القانون الصحيح هو E = k·q / r².", expEn: "E = kq / r² (inverse-square law)." },
+        { topic: "Electric Field", q: "What is the value of Coulomb's constant (k)?", qAr: "قيمة ثابت كولوم (k) هي:", options: ["9 × 10⁻⁹", "9 × 10⁹", "1 × 10⁻⁹", "9.8"], optsAr: ["9 × 10⁻⁹", "9 × 10⁹", "1 × 10⁻⁹", "9.8"], ans: 1, hint: "رقم كبير وأس موجب 9.", expAr: "ثابت كولوم يساوي 9 × 10⁹ N·m²/C².", expEn: "k = 9 × 10⁹ N·m²/C²." },
+        { topic: "Electric Field", q: "A charge of 1 nC equals how many coulombs?", qAr: "شحنة 1 nC تساوي كام كولوم؟", options: ["1 × 10⁻⁶ C", "1 × 10⁻⁹ C", "1 × 10⁹ C", "1 × 10⁻³ C"], optsAr: ["1 × 10⁻⁶ C", "1 × 10⁻⁹ C", "1 × 10⁹ C", "1 × 10⁻³ C"], ans: 1, hint: "nano = 10⁻⁹.", expAr: "1 nC = 1 × 10⁻⁹ C (وبتلغي 10⁹ بتاعت k!).", expEn: "1 nanocoulomb = 1 × 10⁻⁹ C." },
+        { topic: "Electric Field", q: "Which is a valid SI unit for electric field (E)?", qAr: "أنهي وحدة من دول هي وحدة شدة المجال الكهربي؟", options: ["N / C (or V / m)", "N · m", "C / s", "Ω"], optsAr: ["N / C (أو V / m)", "N · m", "C / s", "Ω"], ans: 0, hint: "الوحدة اللي بتظهر على الـ sensor في PhET.", expAr: "شدة المجال وحدتها N/C أو V/m.", expEn: "Electric field is measured in N/C or V/m." },
+        { topic: "Electric Field", q: "Electric field lines around a positive (+) point charge point:", qAr: "أسهم المجال حوالين الشحنة الموجبة (+) بتشاور:", options: ["Inward toward the charge", "Outward away from the charge", "In circles", "Vertically downward"], optsAr: ["لجوه نحو الشحنة", "لبرا بعيد عن الشحنة", "في دوائر", "لتحت بس"], ans: 1, hint: "موجب = خارجة لبرا.", expAr: "تخرج بعيداً عن الشحنة الموجبة (outward).", expEn: "Field lines point outward away from a positive charge." },
+        { topic: "Electric Field", q: "Electric field lines around a negative (−) point charge point:", qAr: "أسهم المجال حوالين الشحنة السالبة (−) بتشاور:", options: ["Outward away from the charge", "Inward toward the charge", "Parallel to each other", "Upward only"], optsAr: ["لبرا بعيد عن الشحنة", "لجوه نحو الشحنة", "متوازية", "لفوق بس"], ans: 1, hint: "عكس الشحنة الموجبة.", expAr: "تدخل باتجاه الشحنة السالبة (inward).", expEn: "Field lines point inward toward a negative charge." },
+        { topic: "Electric Field", q: "If the distance r is doubled (2r), what happens to E?", qAr: "لو المسافة زادت للضعف، المجال الكهربي E يحصله إيه؟", options: ["Doubles", "Decreases to half", "Decreases to one-fourth (1/4)", "Stays the same"], optsAr: ["يتضاعف", "يقل للنص", "يقل للربع (1/4)", "يفضل ثابت"], ans: 2, hint: "في المقام r² ← 2² = 4.", expAr: "العلاقة عكسية مع مربع المسافة، فالمجال يقل للربع.", expEn: "Because E ∝ 1/r², doubling r reduces E to 1/4." },
+        { topic: "Electric Field", q: "If the charge q is doubled at the same distance r, what happens to E?", qAr: "لو الشحنة q زادت للضعف عند نفس المسافة، المجال يحصله إيه؟", options: ["Doubles (2E)", "Becomes half", "Becomes 1/4", "Becomes 4E"], optsAr: ["يتضاعف (2E)", "يقل للنص", "يقل للربع", "يزيد 4 مرات"], ans: 0, hint: "العلاقة بين E و q طردية (q في البسط بدون تربيع).", expAr: "المجال يتناسب طردياً مع q، فلما q تضرب في 2 المجال يضرب في 2.", expEn: "E is directly proportional to q, so doubling q doubles E." },
+        { topic: "Electric Field", q: "In the PhET simulation, which tool verifies your calculated electric field?", qAr: "في موقع PhET، أنهي أداة بنقيس بيها شدة المجال للمقارنة بالقانون؟", options: ["Ammeter", "E-field Sensor", "Voltmeter", "Electromagnet"], optsAr: ["الأميتر", "الـ Sensor (مستشعر المجال)", "الفولتميتر", "المغناطيس الكهربي"], ans: 1, hint: "الدايرة الصفرا اللي عليها سهم وبتقرا V/m.", expAr: "بنحط الـ Sensor على نفس المسافة ونقارن قراءته بالنتيجة من القانون.", expEn: "Place the E-field sensor at the same distance to verify the V/m value." },
+        { topic: "Electric Field", q: "Calculate E for q = 1 nC at d = 50 cm (0.5 m):", qAr: "احسب E لشحنة 1 nC على بُعد 50 cm:", options: ["9 V/m", "18 V/m", "36 V/m", "4.5 V/m"], optsAr: ["9 V/m", "18 V/m", "36 V/m", "4.5 V/m"], ans: 2, hint: "9 ÷ (0.5)² = 9 ÷ 0.25.", expAr: "d = 0.5 m، إذن E = 9 ÷ 0.25 = 36 V/m.", expEn: "E = 9 / (0.5)² = 9 / 0.25 = 36 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 1 nC at d = 100 cm:", qAr: "احسب E لشحنة 1 nC على بُعد 100 cm:", options: ["0.09 V/m", "9 V/m", "18 V/m", "36 V/m"], optsAr: ["0.09 V/m", "9 V/m", "18 V/m", "36 V/m"], ans: 1, hint: "100 cm = 1 m.", expAr: "E = 9 ÷ 1² = 9 V/m.", expEn: "d = 1 m, so E = 9 / 1² = 9 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 1 nC at d = 150 cm:", qAr: "احسب E لشحنة 1 nC على بُعد 150 cm:", options: ["4 V/m", "6 V/m", "9 V/m", "13.5 V/m"], optsAr: ["4 V/m", "6 V/m", "9 V/m", "13.5 V/m"], ans: 0, hint: "150 cm = 1.5 m، ربعها = 2.25.", expAr: "E = 9 ÷ (1.5)² = 9 ÷ 2.25 = 4 V/m.", expEn: "E = 9 / (1.5)² = 9 / 2.25 = 4 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 4 nC at d = 100 cm:", qAr: "احسب E لشحنة 4 nC على بُعد 100 cm:", options: ["4 V/m", "9 V/m", "36 V/m", "144 V/m"], optsAr: ["4 V/m", "9 V/m", "36 V/m", "144 V/m"], ans: 2, hint: "فوق: 9 × 4 = 36.", expAr: "d = 1 m، إذن E = (9 × 4) ÷ 1² = 36 V/m.", expEn: "E = (9 × 4) / 1² = 36 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 2 nC at r = 3 m:", qAr: "احسب E لشحنة 2 nC على بُعد 3 m (جاهزة بالمتر!):", options: ["2 V/m", "6 V/m", "9 V/m", "18 V/m"], optsAr: ["2 V/m", "6 V/m", "9 V/m", "18 V/m"], ans: 0, hint: "متقسمش على 100 لأنها بالمتر!", expAr: "فوق: 9 × 2 = 18، تحت: 3² = 9 ← E = 18 ÷ 9 = 2 V/m.", expEn: "Already in meters: E = (9 × 2) / 3² = 18 / 9 = 2 V/m." },
+        { topic: "Electric Field", q: "A charge of 3 nC converted to coulombs equals:", qAr: "شحنة 3 nC بتساوي كام كولوم؟", options: ["3 × 10⁻⁶ C", "3 × 10⁻⁹ C", "3 × 10⁹ C", "3 × 10⁻³ C"], optsAr: ["3 × 10⁻⁶ C", "3 × 10⁻⁹ C", "3 × 10⁹ C", "3 × 10⁻³ C"], ans: 1, hint: "nano = 10⁻⁹.", expAr: "3 nC = 3 × 10⁻⁹ C.", expEn: "3 nC = 3 × 10⁻⁹ C." },
+        { topic: "Electric Field", q: "When k = 9 × 10⁹ and q = 1 nC (1 × 10⁻⁹ C), what is the product k × q?", qAr: "لما k = 9×10⁹ و q = 1 nC، حاصل ضرب k × q بيساوي:", options: ["9 × 10¹⁸", "9", "9 × 10⁻⁹", "1"], optsAr: ["9 × 10¹⁸", "9", "9 × 10⁻⁹", "1"], ans: 1, hint: "الـ 10⁹ والـ 10⁻⁹ بيطيروا مع بعض!", expAr: "9 × 10⁹ × 1 × 10⁻⁹ = 9 فقط.", expEn: "10⁹ × 10⁻⁹ = 1, leaving k × q = 9." },
+        { topic: "Electric Field", q: "If the distance r from a point charge is tripled (3r), E decreases to:", qAr: "لو المسافة r زادت 3 مرات (3r)، المجال E يقل إلى:", options: ["1/3", "1/6", "1/9", "1/2"], optsAr: ["1/3", "1/6", "1/9", "1/2"], ans: 2, hint: "ربع الـ 3 في المقام (3² = 9).", expAr: "العلاقة عكسية مع مربع المسافة: 1 ÷ 3² = 1/9.", expEn: "Since E ∝ 1/r², tripling r reduces E to 1/9." },
+        { topic: "Electric Field", q: "If the distance r from a point charge is halved (r/2), E becomes:", qAr: "لو المسافة r قلت للنص (r/2)، المجال E بيحصله إيه؟", options: ["Half (E/2)", "Double (2E)", "4 times larger (4E)", "Same (E)"], optsAr: ["النص (E/2)", "الضعف (2E)", "4 مرات أكبر (4E)", "ثابت"], ans: 2, hint: "(1/2)² = 1/4 في المقام.", expAr: "كل ما تقرب للنص المجال بيزيد 4 مرات لأن (0.5)² = 0.25 و 1 ÷ 0.25 = 4.", expEn: "Halving r multiplies E by 1/(0.5)² = 4." },
+        { topic: "Electric Field", q: "Convert a distance of d = 75 cm into meters:", qAr: "حوّل مسافة 75 cm إلى متر:", options: ["7.5 m", "0.75 m", "0.075 m", "750 m"], optsAr: ["7.5 m", "0.75 m", "0.075 m", "750 m"], ans: 1, hint: "اقسم على 100.", expAr: "75 ÷ 100 = 0.75 m.", expEn: "75 cm / 100 = 0.75 m." },
+        { topic: "Electric Field", q: "Calculate E for q = 1 nC at d = 200 cm:", qAr: "احسب E لشحنة 1 nC على بُعد 200 cm:", options: ["2.25 V/m", "4.5 V/m", "9 V/m", "18 V/m"], optsAr: ["2.25 V/m", "4.5 V/m", "9 V/m", "18 V/m"], ans: 0, hint: "200 cm = 2 m | 9 ÷ 2².", expAr: "E = 9 ÷ 4 = 2.25 V/m.", expEn: "d = 2 m, so E = 9 / 2² = 2.25 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 3 nC at d = 100 cm:", qAr: "احسب E لشحنة 3 nC على بُعد 100 cm:", options: ["3 V/m", "9 V/m", "27 V/m", "81 V/m"], optsAr: ["3 V/m", "9 V/m", "27 V/m", "81 V/m"], ans: 2, hint: "100 cm = 1 m | فوق: 9 × 3.", expAr: "E = (9 × 3) ÷ 1² = 27 V/m.", expEn: "E = (9 × 3) / 1² = 27 V/m." },
+        { topic: "Electric Field", q: "Calculate E for q = 4 nC at d = 200 cm:", qAr: "احسب E لشحنة 4 nC على بُعد 200 cm:", options: ["4.5 V/m", "9 V/m", "18 V/m", "36 V/m"], optsAr: ["4.5 V/m", "9 V/m", "18 V/m", "36 V/m"], ans: 1, hint: "فوق: 9 × 4 = 36 | تحت: 2² = 4.", expAr: "E = 36 ÷ 4 = 9 V/m.", expEn: "E = (9 × 4) / 2² = 36 / 4 = 9 V/m." }
+      ],
+      drill: [
+        { topic: "Percentage Error", q: "If R_th = 50 Ω and R_cal = 45 Ω, the percentage error is:", qAr: "لو النظري 50 Ω والمحسوب 45 Ω، نسبة الخطأ كام؟", options: ["5%", "10%", "11.1%", "90%"], optsAr: ["5%", "10%", "11.1%", "90%"], ans: 1, hint: "(50 − 45) ÷ 50 × 100.", expAr: "الفرق 5 ÷ النظري 50 = 0.1 × 100 = 10%.", expEn: "(50 − 45) / 50 × 100 = 10%." },
+        { topic: "Percentage Error", q: "If R_th = 200 Ω and R_cal = 190 Ω, the percentage error is:", qAr: "لو النظري 200 Ω والمحسوب 190 Ω، نسبة الخطأ كام؟", options: ["5%", "10%", "20%", "95%"], optsAr: ["5%", "10%", "20%", "95%"], ans: 0, hint: "اقسم الفرق على 200 مش 190.", expAr: "10 ÷ 200 × 100 = 5%.", expEn: "10 / 200 × 100 = 5%." },
+        { topic: "Percentage Error", q: "If accepted g = 9.8 m/s² and measured g = 10 m/s², percentage difference is approximately:", qAr: "لو g الحقيقية 9.8 والمحسوبة 10، نسبة الخطأ تقريباً كام؟", options: ["0.2%", "2%", "10%", "20%"], optsAr: ["0.2%", "2%", "10%", "20%"], ans: 1, hint: "|10 − 9.8| ÷ 9.8 × 100.", expAr: "0.2 ÷ 9.8 × 100 ≈ 2.04% ≈ 2% (دايماً موجب).", expEn: "|9.8 − 10| / 9.8 × 100 ≈ 2%." },
+        { topic: "Percentage Error", q: "If R_th = 40 Ω and R_cal = 46 Ω (bigger than theoretical), what is the percentage error?", qAr: "لو النظري 40 Ω والمحسوب 46 Ω (أكبر من النظري)، نسبة الخطأ كام؟", options: ["6%", "13%", "15%", "−15%"], optsAr: ["6%", "13%", "15%", "−15%"], ans: 2, hint: "خد الفرق بالموجب واقسم على النظري 40.", expAr: "|40 − 46| = 6، ثم 6 ÷ 40 × 100 = 15%.", expEn: "|40 − 46| / 40 × 100 = 15% (always positive)." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 2 nC at d = 200 cm:", qAr: "احسب E لشحنة 2 nC على بُعد 200 cm:", options: ["4.5 V/m", "9 V/m", "18 V/m", "36 V/m"], optsAr: ["4.5 V/m", "9 V/m", "18 V/m", "36 V/m"], ans: 0, hint: "200 cm = 2 m | (9×2) ÷ 2².", expAr: "18 ÷ 4 = 4.5 V/m.", expEn: "E = (9 × 2) / 2² = 18 / 4 = 4.5 V/m." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 5 nC at d = 100 cm:", qAr: "احسب E لشحنة 5 nC على بُعد 100 cm:", options: ["5 V/m", "9 V/m", "45 V/m", "90 V/m"], optsAr: ["5 V/m", "9 V/m", "45 V/m", "90 V/m"], ans: 2, hint: "100 cm = 1 m.", expAr: "(9 × 5) ÷ 1² = 45 V/m.", expEn: "E = (9 × 5) / 1² = 45 V/m." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 1 nC at d = 300 cm:", qAr: "احسب E لشحنة 1 nC على بُعد 300 cm:", options: ["1 V/m", "3 V/m", "9 V/m", "27 V/m"], optsAr: ["1 V/m", "3 V/m", "9 V/m", "27 V/m"], ans: 0, hint: "300 cm = 3 m، ربعها = 9.", expAr: "9 ÷ 3² = 9 ÷ 9 = 1 V/m.", expEn: "E = 9 / 3² = 1 V/m." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 2 nC at r = 0.5 m (already in meters):", qAr: "احسب E لشحنة 2 nC على بُعد 0.5 m (جاهزة بالمتر):", options: ["9 V/m", "18 V/m", "36 V/m", "72 V/m"], optsAr: ["9 V/m", "18 V/m", "36 V/m", "72 V/m"], ans: 3, hint: "متقسمش على 100! 0.5² = 0.25.", expAr: "18 ÷ 0.25 = 72 V/m.", expEn: "E = (9 × 2) / (0.5)² = 18 / 0.25 = 72 V/m." },
+        { topic: "Percentage Error", q: "If R_th = 200 Ω and R_cal = 180 Ω, what is the percentage error?", qAr: "لو النظري 200 Ω والمحسوب 180 Ω، نسبة الخطأ كام؟", options: ["5%", "10%", "15%", "20%"], optsAr: ["5%", "10%", "15%", "20%"], ans: 1, hint: "(200 − 180) ÷ 200 × 100.", expAr: "20 ÷ 200 × 100 = 10%.", expEn: "20 / 200 × 100 = 10%." },
+        { topic: "Percentage Error", q: "If R_th = 50 Ω and R_cal = 53 Ω (bigger than theoretical), the percentage error is:", qAr: "لو النظري 50 Ω والمحسوب 53 Ω، نسبة الخطأ كام؟", options: ["3%", "6%", "−6%", "12%"], optsAr: ["3%", "6%", "−6%", "12%"], ans: 1, hint: "الفرق موجب (53 − 50) واقسم على 50.", expAr: "|50 − 53| = 3 ← 3 ÷ 50 × 100 = 6%.", expEn: "|50 − 53| / 50 × 100 = 6%." },
+        { topic: "Percentage Error", q: "If R_th = 80 Ω and R_cal = 76 Ω, what is the percentage error?", qAr: "لو النظري 80 Ω والمحسوب 76 Ω، نسبة الخطأ كام؟", options: ["4%", "5%", "8%", "10%"], optsAr: ["4%", "5%", "8%", "10%"], ans: 1, hint: "(80 − 76) ÷ 80 × 100.", expAr: "4 ÷ 80 × 100 = 5%.", expEn: "4 / 80 × 100 = 5%." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 3 nC at d = 150 cm:", qAr: "احسب E لشحنة 3 nC على بُعد 150 cm:", options: ["6 V/m", "12 V/m", "18 V/m", "27 V/m"], optsAr: ["6 V/m", "12 V/m", "18 V/m", "27 V/m"], ans: 1, hint: "150 cm = 1.5 m | فوق: 9 × 3 = 27 | تحت: 2.25.", expAr: "27 ÷ 2.25 = 12 V/m.", expEn: "E = (9 × 3) / (1.5)² = 27 / 2.25 = 12 V/m." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 1 nC at r = 0.3 m (already in meters):", qAr: "احسب E لشحنة 1 nC على بُعد 0.3 m (جاهزة بالمتر):", options: ["10 V/m", "30 V/m", "90 V/m", "100 V/m"], optsAr: ["10 V/m", "30 V/m", "90 V/m", "100 V/m"], ans: 3, hint: "تحت: 0.3 × 0.3 = 0.09.", expAr: "9 ÷ 0.09 = 100 V/m.", expEn: "E = 9 / (0.3)² = 9 / 0.09 = 100 V/m." },
+        { topic: "Electric Field Drill", q: "Calculate E for q = 6 nC at d = 300 cm:", qAr: "احسب E لشحنة 6 nC على بُعد 300 cm:", options: ["2 V/m", "6 V/m", "9 V/m", "18 V/m"], optsAr: ["2 V/m", "6 V/m", "9 V/m", "18 V/m"], ans: 1, hint: "300 cm = 3 m | فوق: 9 × 6 = 54 | تحت: 9.", expAr: "54 ÷ 9 = 6 V/m.", expEn: "E = (9 × 6) / 3² = 54 / 9 = 6 V/m." }
+      ]
+    };
+
+    let currentKey = "";
+    let questions = [];
+    let currentIdx = 0;
+    let correctCount = 0;
+    let wrongItems = [];
+    let answered = false;
+    let lastChosenIdx = null;
+    let currentView = "view-home";
+
+    const $ = id => document.getElementById(id);
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadBest(k) {
+      try { return localStorage.getItem("boda_best_" + k) || ""; } catch (e) { return ""; }
+    }
+
+    function saveBest(k, s, t) {
+      try {
+        const prev = localStorage.getItem("boda_best_" + k);
+        const pct = Math.round((s / t) * 100);
+        if (!prev || pct >= parseInt(prev.split("|")[1] || "0", 10)) {
+          localStorage.setItem("boda_best_" + k, `${s}/${t}|${pct}`);
+        }
+      } catch (e) {}
+    }
+
+    function applyLanguageUI() {
+      const u = UI[langMode];
+      document.documentElement.dir = u.dir;
+      document.documentElement.lang = (langMode === "en") ? "en" : "ar";
+
+      $("hero-pill").textContent = u.pill;
+      $("hero-title").textContent = u.title;
+      $("hero-sub").textContent = u.sub;
+      $("tab-home").textContent = u.tabHome;
+      $("tab-guide").textContent = u.tabGuide;
+
+      $("pill-mock").textContent = u.mockPill;
+      $("title-mock").textContent = u.mockTitle;
+      $("desc-mock").textContent = u.mockDesc;
+      $("cta-mock").textContent = u.mockCta;
+
+      $("pill-freefall").textContent = u.ffPill;
+      $("title-freefall").textContent = u.ffTitle;
+      $("desc-freefall").textContent = u.ffDesc;
+
+      $("pill-ohm").textContent = u.ohmPill;
+      $("title-ohm").textContent = u.ohmTitle;
+      $("desc-ohm").textContent = u.ohmDesc;
+
+      $("pill-efield").textContent = u.efPill;
+      $("title-efield").textContent = u.efTitle;
+      $("desc-efield").textContent = u.efDesc;
+
+      $("pill-drill").textContent = u.drPill;
+      $("title-drill").textContent = u.drTitle;
+      $("desc-drill").textContent = u.drDesc;
+
+      document.querySelectorAll("[data-start-label]").forEach(el => { el.textContent = u.start; });
+
+      $("btn-back").textContent = u.back;
+      $("btn-hint").textContent = u.hintBtn;
+      $("btn-retry-wrong").textContent = u.retryWrong;
+      $("btn-retake").textContent = u.retake;
+      $("btn-home-from-res").textContent = u.home;
+
+      $("exp-tab-ff").textContent = u.expTabs[0];
+      $("exp-tab-ohm").textContent = u.expTabs[1];
+      $("exp-tab-ef").textContent = u.expTabs[2];
+      $("exp-tab-calc").textContent = u.expTabs[3];
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === langMode);
+      });
+
+      renderBestScores();
+      renderGuide();
+      if (currentView === "view-quiz" && questions.length > 0) {
+        updateStats();
+        renderCurrentQuestionContent();
+      }
+    }
+
+    function renderBestScores() {
+      const u = UI[langMode];
+      ["mock", "freefall", "ohm", "efield", "drill"].forEach(k => {
+        const val = loadBest(k);
+        const el = $("best-" + k);
+        if (!el) return;
+        if (val) {
+          const [sc, pct] = val.split("|");
+          el.textContent = u.best(sc, pct);
+        } else {
+          el.textContent = "";
+        }
+      });
+    }
+
+    function renderGuide() {
+      const box = $("guide-content");
+      const langKey = (langMode === "en") ? "en" : "ar";
+      const sections = GUIDE[activeExp][langKey];
+      box.innerHTML = "";
+      sections.forEach(sec => {
+        const div = document.createElement("div");
+        div.className = "guide-block " + (sec.cls || "");
+        let html = `<h4>${sec.title}</h4>`;
+        if (sec.formula) html += `<div class="formula-box">${sec.formula}</div>`;
+        if (sec.table) {
+          html += `<table class="mini-table"><thead><tr><th>${langKey === "en" ? "Quantity" : "الكمية"}</th><th>${langKey === "en" ? "Definition" : "التعريف"}</th><th>${langKey === "en" ? "Unit" : "الوحدة"}</th></tr></thead><tbody>`;
+          sec.table.forEach(r => {
+            html += `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`;
+          });
+          html += `</tbody></table>`;
+        }
+        if (sec.items) {
+          html += `<ul class="guide-list">` + sec.items.map(i => `<li>${i}</li>`).join("") + `</ul>`;
+        }
+        div.innerHTML = html;
+        box.appendChild(div);
+      });
+    }
+
+    function showView(name) {
+      currentView = name;
+      ["view-home", "view-guide", "view-quiz", "view-result"].forEach(v => {
+        $(v).classList.toggle("hidden", v !== name);
+      });
+      $("tab-home").classList.toggle("active", name === "view-home");
+      $("tab-guide").classList.toggle("active", name === "view-guide");
+    }
+
+    function buildQuiz(key) {
+      if (key === "mock") {
+        return shuffle([
+          ...shuffle(BANK.freefall).slice(0, 7),
+          ...shuffle(BANK.ohm).slice(0, 7),
+          ...shuffle(BANK.efield).slice(0, 6)
+        ]);
+      }
+      return shuffle(BANK[key]);
+    }
+
+    function startQuiz(key, customList = null) {
+      currentKey = key;
+      questions = customList || buildQuiz(key);
+      currentIdx = 0;
+      correctCount = 0;
+      wrongItems = [];
+      answered = false;
+      lastChosenIdx = null;
+      showView("view-quiz");
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const u = UI[langMode];
+      const total = questions.length;
+      $("stat-progress").textContent = `${currentIdx + 1} / ${total}`;
+      $("stat-correct").textContent = `${u.correctLbl}: ${correctCount}`;
+      $("stat-wrong").textContent = `${u.wrongLbl}: ${wrongItems.length}`;
+      $("progress-fill").style.width = `${((answered ? currentIdx + 1 : currentIdx) / total) * 100}%`;
+      $("btn-next").textContent = (currentIdx === total - 1) ? u.finish : u.next;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      lastChosenIdx = null;
+      $("hint-box").classList.add("hidden");
+      $("explanation-box").classList.add("hidden");
+      $("btn-next").disabled = true;
+      updateStats();
+      renderCurrentQuestionContent();
+    }
+
+    function renderCurrentQuestionContent() {
+      const item = questions[currentIdx];
+      const u = UI[langMode];
+      $("q-topic").textContent = item.topic;
+      $("q-number").textContent = (langMode === "ar") ? `سؤال ${currentIdx + 1}` : `Question ${currentIdx + 1}`;
+
+      const qText = $("q-text");
+      const qSub = $("q-sub");
+      if (langMode === "en") {
+        qText.dir = "ltr";
+        qText.textContent = item.q;
+        qSub.classList.add("hidden");
+      } else if (langMode === "ar") {
+        qText.dir = "rtl";
+        qText.textContent = item.qAr;
+        qSub.dir = "ltr";
+        qSub.textContent = item.q;
+        qSub.classList.remove("hidden");
+      } else {
+        qText.dir = "ltr";
+        qText.textContent = item.q;
+        qSub.dir = "rtl";
+        qSub.textContent = item.qAr;
+        qSub.classList.remove("hidden");
+      }
+
+      $("hint-box").textContent = item.hint;
+      $("quiz-title-label").textContent = item.topic;
+
+      const letters = ["A", "B", "C", "D"];
+      const optList = $("options-list");
+      optList.dir = (langMode === "ar") ? "rtl" : "ltr";
+      optList.innerHTML = "";
+
+      const optsToUse = (langMode === "ar") ? item.optsAr : item.options;
+      optsToUse.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+        if (answered) {
+          btn.disabled = true;
+          if (i === item.ans) btn.classList.add("correct");
+          else if (i === lastChosenIdx) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => selectOption(i));
+        }
+        optList.appendChild(btn);
+      });
+
+      if (answered) {
+        const expBox = $("explanation-box");
+        const isOk = lastChosenIdx === item.ans;
+        expBox.classList.remove("hidden", "ok", "err");
+        expBox.classList.add(isOk ? "ok" : "err");
+        const text = (langMode === "en") ? item.expEn : (langMode === "ar" ? item.expAr : `${item.expAr}<br><span style="direction:ltr;display:inline-block;color:#cbd5e1;font-size:13px;margin-top:4px;">${item.expEn}</span>`);
+        expBox.innerHTML = `<strong>${isOk ? u.expOk : u.expErr(letters[item.ans])}</strong>${text}`;
+      }
+    }
+
+    function selectOption(chosenIdx) {
+      if (answered) return;
+      answered = true;
+      lastChosenIdx = chosenIdx;
+
+      const item = questions[currentIdx];
+      if (chosenIdx === item.ans) correctCount++;
+      else wrongItems.push(item);
+
+      $("btn-next").disabled = false;
+      updateStats();
+      renderCurrentQuestionContent();
+    }
+
+    function finishQuiz() {
+      const total = questions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      saveBest(currentKey, correctCount, total);
+      renderBestScores();
+
+      $("res-score").textContent = `${correctCount}/${total}`;
+      $("res-pct").textContent = `${pct}%`;
+
+      const ring = $("score-ring");
+      if (pct >= 85) {
+        ring.style.borderColor = "#10b981";
+        $("res-title").textContent = (langMode === "en") ? "Awesome job! Exam-ready 🔥" : "عاش جداً يا boda! مستوى تقفيل 🔥";
+        $("res-msg").textContent = (langMode === "en") ? "Review any missed questions once and you're set for the full mark." : "راجع الأسئلة الغلط مرة واحدة لو موجودة وإنت جاهز تقفل الامتحان.";
+      } else if (pct >= 65) {
+        ring.style.borderColor = "#06b6d4";
+        $("res-title").textContent = (langMode === "en") ? "Great progress! Almost there" : "ممتاز، فاضلك تكّة وتقفل!";
+        $("res-msg").textContent = (langMode === "en") ? "Retry only the wrong questions to lock everything in." : "أعد الأسئلة الغلط دلوقتي وهتطلع 100% إن شاء الله.";
+      } else {
+        ring.style.borderColor = "#f43f5e";
+        $("res-title").textContent = (langMode === "en") ? "Good start — keep going" : "بداية حلوة — راجع وجرب تاني";
+        $("res-msg").textContent = (langMode === "en") ? "Check the Full Study Guide for 2 minutes, then retry." : "افتح تبويب الشرح الكامل دقيقة وبعدها أعد الأسئلة الغلط.";
+      }
+
+      $("btn-retry-wrong").classList.toggle("hidden", wrongItems.length === 0);
+      showView("view-result");
+    }
+
+    // Event bindings
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        langMode = btn.dataset.lang;
+        applyLanguageUI();
+      });
+    });
+
+    $("tab-home").addEventListener("click", () => { renderBestScores(); showView("view-home"); });
+    $("tab-guide").addEventListener("click", () => { renderGuide(); showView("view-guide"); });
+
+    document.querySelectorAll(".exp-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeExp = btn.dataset.exp;
+        document.querySelectorAll(".exp-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderGuide();
+      });
+    });
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      card.addEventListener("click", () => startQuiz(card.dataset.quiz));
+    });
+
+    $("btn-hint").addEventListener("click", () => $("hint-box").classList.toggle("hidden"));
+
+    $("btn-next").addEventListener("click", () => {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    $("btn-back").addEventListener("click", () => { renderBestScores(); showView("view-home"); });
+    $("btn-home-from-res").addEventListener("click", () => { renderBestScores(); showView("view-home"); });
+    $("btn-retake").addEventListener("click", () => startQuiz(currentKey));
+    $("btn-retry-wrong").addEventListener("click", () => {
+      if (wrongItems.length > 0) startQuiz(currentKey, shuffle(wrongItems));
+    });
+
+    applyLanguageUI();
+  </script>
+</body>
+</html>
