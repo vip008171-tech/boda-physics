@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>boda — Physics Practical 80 MCQ 3D Exam (Lec 2, 6, 7)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+    :root {
+      --bg: #070b14;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 12%, #13203b 0%, #070b14 58%, #04070e 100%);
+      color: #e2e8f0;
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .ar { font-family: 'Cairo', 'Inter', sans-serif; direction: rtl; text-align: right; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    #bg3d {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 0; pointer-events: none; opacity: 0.75;
+    }
+    .app-wrap { position: relative; z-index: 2; }
+    .scene-3d { perspective: 1400px; }
+    .card-3d {
+      background: linear-gradient(155deg, rgba(20, 29, 48, 0.84), rgba(10, 15, 28, 0.90));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 36px rgba(34, 211, 238, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+    }
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+    }
+    .mode-btn {
+      transition: all 0.18s ease;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .mode-btn:hover { border-color: var(--cyan); color: #fff; transform: translateY(-2px); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(34,211,238,0.28), rgba(167,139,250,0.28));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(34,211,238,0.2);
+    }
+    .opt-btn {
+      transition: all 0.16s ease;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(71, 85, 105, 0.65);
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      transform: translateZ(12px);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      transform: translateZ(18px) translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .opt-btn.correct {
+      border-color: var(--emerald) !important;
+      background: rgba(52, 211, 153, 0.2) !important;
+      color: #ecfdf5 !important;
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.28);
+    }
+    .opt-btn.wrong {
+      border-color: var(--rose) !important;
+      background: rgba(251, 113, 133, 0.2) !important;
+      color: #fff1f2 !important;
+    }
+    .map-dot {
+      width: 30px; height: 30px; font-size: 11px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid #334155; background: rgba(15,23,42,0.85); color: #94a3b8;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .map-dot.current { border-color: var(--cyan); color: #fff; box-shadow: 0 0 10px rgba(34,211,238,0.45); }
+    .map-dot.ok { background: rgba(52,211,153,0.28); border-color: var(--emerald); color: #ecfdf5; }
+    .map-dot.bad { background: rgba(251,113,133,0.28); border-color: var(--rose); color: #fff1f2; }
+    .pop-card { animation: cardPop 0.28s ease-out; }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: rotateX(8deg) translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: rotateX(0) translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5">
+  <canvas id="bg3d"></canvas>
+
+  <div class="app-wrap max-w-4xl mx-auto space-y-4">
+    <!-- Top Header -->
+    <header class="hud-pill p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="mono px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">boda 3D</span>
+          <h1 class="text-lg sm:text-xl font-extrabold text-white">Physics Practical — 80 MCQ Exam</h1>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Lecture 2 (Free Fall &amp; 1D Motion) • Lecture 6 (Electric Field &amp; Coulomb) • Lecture 7 (Ohm's Law, Resistors &amp; Capacitors)</p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <button id="toggle3d" class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold">3D FX: ON</button>
+        <button id="mapToggle" class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold">Map (1–80)</button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher & Stats -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex flex-wrap gap-2" id="modeBar">
+        <button class="mode-btn active rounded-xl px-3 py-1.5 text-xs font-bold" data-mode="all">All (80)</button>
+        <button class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold" data-mode="L2">Lec 2 (25)</button>
+        <button class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold" data-mode="L6">Lec 6 (25)</button>
+        <button class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold" data-mode="L7">Lec 7 (30)</button>
+        <button class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold" id="shuffleBtn">Shuffle</button>
+        <button class="mode-btn rounded-xl px-3 py-1.5 text-xs font-bold" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-bold mono">
+        <span class="hud-pill px-3 py-1.5 text-cyan-300" id="statProg">1 / 80</span>
+        <span class="hud-pill px-3 py-1.5 text-emerald-300" id="statScore">Score: 0</span>
+        <span class="hud-pill px-3 py-1.5 text-amber-300" id="statStreak">Streak: 0</span>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-2 rounded-full bg-slate-900/90 border border-slate-800 overflow-hidden">
+      <div id="progBar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400 transition-all duration-300" style="width: 1.25%"></div>
+    </div>
+
+    <!-- Question Map Drawer -->
+    <div id="qMap" class="hud-pill p-3 hidden">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-slate-300">Jump to any question</span>
+        <span class="text-[11px] text-slate-400">Green = correct • Red = wrong</span>
+      </div>
+      <div id="mapGrid" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Main 3D Question Card -->
+    <main class="scene-3d">
+      <div id="qCard" class="card-3d p-5 sm:p-7 space-y-5 pop-card">
+        <div class="flex items-center justify-between gap-2">
+          <span id="qBadge" class="mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200">Lecture 2</span>
+          <span id="qNum" class="mono text-xs text-slate-400">Question 1 of 80</span>
+        </div>
+
+        <h2 id="qText" class="text-base sm:text-xl font-bold text-white leading-relaxed"></h2>
+
+        <div id="optsWrap" class="grid sm:grid-cols-2 gap-3"></div>
+
+        <!-- Explanation Box -->
+        <div id="expBox" class="hidden rounded-2xl p-4 border text-sm space-y-1.5">
+          <div id="expHead" class="font-extrabold"></div>
+          <div id="expEn" class="text-slate-100 text-xs sm:text-sm"></div>
+          <div id="expAr" class="ar text-slate-200 text-xs sm:text-sm pt-1 border-t border-white/10"></div>
+        </div>
+
+        <!-- Nav Buttons -->
+        <div class="flex items-center justify-between pt-2 gap-2">
+          <button id="prevBtn" class="mode-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">← Previous</button>
+          <div class="flex items-center gap-2">
+            <button id="reviewWrongBtn" class="hidden mode-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold border-rose-400/60 text-rose-200">Review Wrong</button>
+            <button id="nextBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer hover:brightness-110 transition">Next →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Results Summary Card -->
+    <section id="resultCard" class="hidden card-3d p-6 text-center space-y-3">
+      <div class="text-xs mono text-cyan-300 font-bold uppercase tracking-wider">Exam Completed</div>
+      <div id="finalScore" class="text-4xl font-extrabold text-white mono">0 / 80</div>
+      <div id="finalPct" class="text-sm text-slate-300"></div>
+      <div class="flex flex-wrap justify-center gap-2 pt-2">
+        <button id="retryWrongBtn" class="mode-btn rounded-xl px-4 py-2 text-xs font-bold border-rose-400/60 text-rose-200">Retry Wrong Questions</button>
+        <button id="restartAllBtn" class="px-5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 font-bold text-xs cursor-pointer">Restart Exam</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- Verified 80-Question Bank (Lec 2: 25, Lec 6: 25, Lec 7: 30) ----------
+    const BANK = [
+      // ===== LECTURE 2: 1D Motion & Free Fall (25) =====
+      { s: "L2", q: "Displacement (Δx = xf − xi) is a:", o: ["Scalar quantity, always positive", "Vector quantity, can be positive or negative", "Constant independent of direction", "Unitless quantity"], a: 1, en: "Displacement has both magnitude and direction, so it is a vector and can be +, −, or 0.", ar: "الإزاحة كمية متجهة (Vector) لأن لها مقدار واتجاه، فممكن تكون موجبة أو سالبة أو صفر." },
+      { s: "L2", q: "Distance is defined as:", o: ["Change in position from start to end", "Total length of the path followed (scalar, always positive)", "Velocity divided by time", "Acceleration multiplied by time"], a: 1, en: "Distance is the total path length traveled and is always positive (scalar).", ar: "المسافة هي طول المسار الكلي، وهي كمية قياسية (Scalar) ودايماً موجبة." },
+      { s: "L2", q: "A student walks 6 m east then 6 m west back to the start. Distance and displacement are:", o: ["12 m and 12 m", "0 m and 12 m", "12 m and 0 m", "6 m and 0 m"], a: 2, en: "Total path = 6 + 6 = 12 m, while net change in position Δx = 0 m.", ar: "المسافة الكلية 6 + 6 = 12 م، لكن رجع لنفس نقطة البداية فالإزاحة = 0 م." },
+      { s: "L2", q: "The SI unit of displacement and distance is:", o: ["m/s", "m/s²", "meter (m)", "second (s)"], a: 2, en: "Both distance and displacement are measured in meters (m).", ar: "الوحدة الدولية للمسافة والإزاحة هي المتر (m)." },
+      { s: "L2", q: "What is the main objective of the Free Fall experiment?", o: ["Measure resistance R", "Measure the acceleration due to gravity (g)", "Measure electric field E", "Measure capacitance C"], a: 1, en: "The Free Fall lab determines g (accepted value ≈ 9.8 m/s²).", ar: "الهدف من تجربة السقوط الحر هو حساب عجلة الجاذبية الأرضية g." },
+      { s: "L2", q: "The accepted value of gravitational acceleration (g) near Earth's surface is:", o: ["6.67 m/s²", "9.8 m/s²", "1.6 m/s²", "12.0 m/s²"], a: 1, en: "Near Earth's surface, g ≈ 9.8 m/s² downward.", ar: "القيمة المعتمدة لعجلة الجاذبية الأرضية هي 9.8 m/s²." },
+      { s: "L2", q: "Free fall is motion under the influence of:", o: ["Friction and gravity", "Gravity only (neglecting air resistance)", "Air resistance only", "Magnetic force only"], a: 1, en: "In ideal free fall, gravity is the only acting force.", ar: "السقوط الحر هو الحركة تحت تأثير الجاذبية فقط مع إهمال مقاومة الهواء." },
+      { s: "L2", q: "In the Free Fall lab apparatus, which part holds and releases the steel ball?", o: ["Voltmeter", "Electromagnet", "Capacitor", "Ammeter"], a: 1, en: "The electromagnet holds the ball and releases it cleanly when switched off.", ar: "المغناطيس الكهربائي (Electromagnet) هو اللي بيمسك الكرة ويفلتها." },
+      { s: "L2", q: "What starts and stops the digital timer in the Free Fall experiment?", o: ["Two light gates (photogates)", "Two resistors", "A stopwatch held by hand", "Two capacitors"], a: 0, en: "The 1st light gate starts the timer and the 2nd light gate stops it.", ar: "البوابة الضوئية الأولى بتبدأ العداد والثانية بتوقفه." },
+      { s: "L2", q: "When an object is dropped from rest (vi = 0), its downward displacement y after time t is:", o: ["y = g·t", "y = ½ g·t²", "y = g·t²", "y = 2g·t"], a: 1, en: "With vi = 0 and downward positive, y = ½ g t².", ar: "عندما تسقط الكرة من السكون يكون y = ½ g t²." },
+      { s: "L2", q: "If you plot y (vertical axis) versus t² (horizontal axis) for free fall from rest, the graph is:", o: ["A parabola", "A straight line through the origin", "A horizontal line", "A circle"], a: 1, en: "Since y = (g/2)·t², y is directly proportional to t², giving a straight line through (0,0).", ar: "العلاقة بين y و t² طردية فبترسم خط مستقيم يمر بنقطة الأصل." },
+      { s: "L2", q: "The slope of the y vs. t² graph equals:", o: ["g", "g / 2", "2g", "1 / g"], a: 1, en: "Comparing y = (g/2) t² with y = m x gives slope m = g/2.", ar: "ميل المنحنى (slope) يساوي g/2." },
+      { s: "L2", q: "Therefore, how do you calculate g from the slope of a y vs. t² graph?", o: ["g = slope / 2", "g = slope", "g = 2 × slope", "g = √slope"], a: 2, en: "Because slope = g/2, multiplying by 2 gives g = 2 × slope.", ar: "بما أن الميل = g/2، إذن g = 2 × slope." },
+      { s: "L2", q: "From lab data points (t²=12.25, y=60) and (t²=20.25, y=100), what is the slope?", o: ["2.5", "4.0", "5.0", "10.0"], a: 2, en: "slope = (100 − 60) / (20.25 − 12.25) = 40 / 8 = 5.0.", ar: "الميل = (100−60) ÷ (20.25−12.25) = 40 ÷ 8 = 5.0." },
+      { s: "L2", q: "Using that slope (5.0), what value of g is obtained?", o: ["5.0 m/s²", "9.8 m/s²", "10.0 m/s²", "2.5 m/s²"], a: 2, en: "g = 2 × slope = 2 × 5.0 = 10.0 m/s².", ar: "g = 2 × 5 = 10 m/s²." },
+      { s: "L2", q: "An object dropped from rest (vi = 0) falls for t = 1 s. Its speed is:", o: ["4.9 m/s", "9.8 m/s", "19.6 m/s", "0 m/s"], a: 1, en: "v = g·t = 9.8 × 1 = 9.8 m/s.", ar: "السرعة بعد ثانية واحدة = 9.8 × 1 = 9.8 m/s." },
+      { s: "L2", q: "An object dropped from rest falls for t = 2 s. Its speed is:", o: ["9.8 m/s", "14.7 m/s", "19.6 m/s", "39.2 m/s"], a: 2, en: "v = g·t = 9.8 × 2 = 19.6 m/s.", ar: "السرعة بعد ثانيتين = 9.8 × 2 = 19.6 m/s." },
+      { s: "L2", q: "An object dropped from rest falls for t = 3 s. Its speed is:", o: ["19.6 m/s", "29.4 m/s", "39.2 m/s", "49.0 m/s"], a: 1, en: "v = g·t = 9.8 × 3 = 29.4 m/s.", ar: "السرعة بعد 3 ثوانٍ = 9.8 × 3 = 29.4 m/s." },
+      { s: "L2", q: "An object dropped from rest falls for t = 5 s. Its speed is:", o: ["29.4 m/s", "39.2 m/s", "49.0 m/s", "58.8 m/s"], a: 2, en: "v = g·t = 9.8 × 5 = 49.0 m/s.", ar: "السرعة بعد 5 ثوانٍ = 9.8 × 5 = 49.0 m/s." },
+      { s: "L2", q: "With upward taken as positive (+), the acceleration in free fall is:", o: ["a = +g", "a = −g", "a = 0", "a = 2g"], a: 1, en: "Gravity pulls downward, so if upward is +, then a = −g = −9.8 m/s².", ar: "الجاذبية لأسفل، فلو فرضنا الأعلى موجب يبقى a = −g." },
+      { s: "L2", q: "At the highest point of a ball thrown straight upward, its velocity is:", o: ["+9.8 m/s", "−9.8 m/s", "0 m/s", "Maximum"], a: 2, en: "The ball momentarily stops at the peak (vf = 0), while acceleration is still −g.", ar: "عند أقصى ارتفاع بتقف لحظياً فالسرعة = 0 لكن العجلة لسه −g." },
+      { s: "L2", q: "At the highest point of a ball thrown straight upward, its acceleration is:", o: ["0 m/s²", "−9.8 m/s² (downward)", "+9.8 m/s² (upward)", "Infinite"], a: 1, en: "Gravity never turns off; a = −9.8 m/s² throughout the entire flight.", ar: "عجلة الجاذبية مبتختفيش عند أقصى ارتفاع وبتفضل −9.8 m/s²." },
+      { s: "L2", q: "Which free fall equation does NOT contain time (t)?", o: ["vf = vi − g·t", "Δy = vi·t − ½g·t²", "vf² = vi² − 2g·Δy", "y = ½g·t²"], a: 2, en: "vf² = vi² − 2gΔy links velocities and height directly without time.", ar: "المعادلة الثالثة vf² = vi² − 2gΔy هي الوحيدة بدون زمن t." },
+      { s: "L2", q: "In free fall, doubling the time t makes the distance fallen from rest:", o: ["Double (2×)", "Triple (3×)", "Quadruple (4×)", "Stay the same"], a: 2, en: "Since y ∝ t², (2t)² = 4t², so y becomes 4 times larger.", ar: "لأن المسافة تتناسب مع مربع الزمن t²، لما الزمن يتضاعف المسافة تزيد 4 أضعاف." },
+      { s: "L2", q: "Which of the following is an example of free fall (neglecting air resistance)?", o: ["A car braking on a flat road", "A rock dropped from a cliff", "A box pushed on a rough floor", "A plane cruising horizontally"], a: 1, en: "A dropped rock moves under gravity alone.", ar: "الحجر الساقط من فوق بيتحرك تحت تأثير الجاذبية فقط." },
+
+      // ===== LECTURE 6: Electric Charges, Coulomb & Field (25) =====
+      { s: "L6", q: "Two positive electric charges (+ and +) will:", o: ["Attract each other", "Repel each other", "Cancel gravity", "Create no force"], a: 1, en: "Like charges repel; unlike charges attract.", ar: "الشحنات المتشابهة تتنافر، والمختلفة تتجاذب." },
+      { s: "L6", q: "A positive charge (+) and a negative charge (−) will:", o: ["Repel each other", "Attract each other", "Stay unaffected", "Become neutral instantly"], a: 1, en: "Opposite charges attract each other.", ar: "الشحنات المختلفة بتتجاذب." },
+      { s: "L6", q: "Rubbing a glass rod with silk charges the rod by:", o: ["Conduction", "Friction", "Radiation", "Induction"], a: 1, en: "Lecture 6 covers charging objects by friction (transferring electrons).", ar: "الشحن عن طريق الدلك يسمى Charging by Friction." },
+      { s: "L6", q: "Coulomb's Law gives the electric force between two point charges as:", o: ["F = k·q1·q2 / r", "F = k·|q1·q2| / r²", "F = q / (k·r²)", "F = k·(q1+q2) / r²"], a: 1, en: "Electric force obeys the inverse-square law: F = k |q1 q2| / r².", ar: "قانون كولوم: F = k|q1·q2| / r²." },
+      { s: "L6", q: "The value of Coulomb's constant (k) is:", o: ["9 × 10⁹ N·m²/C²", "9 × 10⁻⁹ N·m²/C²", "1.6 × 10⁻¹⁹ C", "8.85 × 10⁻¹² N·m²/C²"], a: 0, en: "k = 9 × 10⁹ N·m²/C².", ar: "ثابت كولوم k = 9 × 10⁹ N·m²/C²." },
+      { s: "L6", q: "Electric field (E) at a point is defined as:", o: ["E = F · q", "E = F / q", "E = q / F", "E = V · r"], a: 1, en: "E is the force per unit positive test charge: E = F / q.", ar: "المجال الكهربائي هو القوة لكل وحدة شحنة: E = F / q." },
+      { s: "L6", q: "The magnitude of the electric field due to a point charge q at distance r is:", o: ["E = k·q / r", "E = k·q / r²", "E = k·q² / r", "E = q·r² / k"], a: 1, en: "Point-charge field magnitude: E = k·q / r².", ar: "شدة المجال من شحنة نقطية: E = kq / r²." },
+      { s: "L6", q: "Which are valid SI units for Electric Field (E)?", o: ["N·m and C", "N/C and V/m", "Ω and A", "J and W"], a: 1, en: "Electric field is measured in N/C (equivalently V/m).", ar: "وحدة المجال الكهربائي هي N/C أو V/m." },
+      { s: "L6", q: "Electric field lines around an isolated POSITIVE (+q) charge point:", o: ["Radially inward toward the charge", "Radially outward away from the charge", "In circles around the charge", "Do not exist"], a: 1, en: "Field lines always originate from positive charges and point outward.", ar: "خطوط المجال تخرج من الشحنة الموجبة للخارج." },
+      { s: "L6", q: "Electric field lines around an isolated NEGATIVE (−q) charge point:", o: ["Radially outward", "Radially inward toward the charge", "Straight up only", "Parallel to each other"], a: 1, en: "Field lines terminate on negative charges (point inward).", ar: "خطوط المجال تدخل إلى الشحنة السالبة للداخل." },
+      { s: "L6", q: "1 nanoCoulomb (1 nC) equals:", o: ["1 × 10⁻³ C", "1 × 10⁻⁶ C", "1 × 10⁻⁹ C", "1 × 10⁻¹² C"], a: 2, en: "nano = 10⁻⁹, which cancels k's 10⁹ nicely!", ar: "النانو كولوم = 10⁻⁹ C، وبيطير مع 10⁹ بتاعة ثابت k." },
+      { s: "L6", q: "To convert distance r from cm to meters (m), you:", o: ["Multiply by 100", "Divide by 100", "Multiply by 1000", "Do nothing"], a: 1, en: "1 m = 100 cm, so divide cm by 100.", ar: "للتحويل من cm إلى m نقسم على 100." },
+      { s: "L6", q: "Calculate E for q = 1 nC at distance r = 50 cm (0.5 m):", o: ["9 V/m", "18 V/m", "36 V/m", "72 V/m"], a: 2, en: "E = (9 × 1) / (0.5)² = 9 / 0.25 = 36 V/m.", ar: "E = (9 × 1) ÷ (0.5)² = 9 ÷ 0.25 = 36 V/m." },
+      { s: "L6", q: "Calculate E for q = 1 nC at distance r = 150 cm (1.5 m):", o: ["2 V/m", "4 V/m", "6 V/m", "9 V/m"], a: 1, en: "E = (9 × 1) / (1.5)² = 9 / 2.25 = 4 V/m.", ar: "E = (9 × 1) ÷ (1.5)² = 9 ÷ 2.25 = 4 V/m." },
+      { s: "L6", q: "Calculate E for q = 1 nC at distance r = 1 m:", o: ["1 V/m", "4.5 V/m", "9 V/m", "18 V/m"], a: 2, en: "E = (9 × 1) / 1² = 9 V/m.", ar: "E = (9 × 1) ÷ 1 = 9 V/m." },
+      { s: "L6", q: "Calculate E for q = 4 nC at distance r = 2 m:", o: ["4.5 V/m", "9 V/m", "18 V/m", "36 V/m"], a: 1, en: "E = (9 × 4) / 2² = 36 / 4 = 9 V/m.", ar: "E = (9 × 4) ÷ 4 = 9 V/m." },
+      { s: "L6", q: "If you DOUBLE the distance r from a point charge, the electric field E becomes:", o: ["2 times larger", "4 times larger", "1/2 as large", "1/4 as large"], a: 3, en: "Inverse-square law: E ∝ 1/r², so (2)² = 4 → E/4.", ar: "لأن المجال يتناسب عكسياً مع مربع المسافة، لما r تتضاعف الـ E بتقل للربع (1/4)." },
+      { s: "L6", q: "If you HALVE the distance r (r/2), the electric field E becomes:", o: ["1/4 as large", "1/2 as large", "2 times larger", "4 times larger"], a: 3, en: "1 / (1/2)² = 4, so E quadruples.", ar: "لما المسافة تقل للنصف، المجال يزيد 4 أضعاف." },
+      { s: "L6", q: "If you DOUBLE the charge q (keeping r constant), E becomes:", o: ["1/2 as large", "Same", "2 times larger", "4 times larger"], a: 2, en: "E is directly proportional to q.", ar: "E تتناسب طردياً مع q، لو الشحنة تضاعفت المجال يتضاعف." },
+      { s: "L6", q: "If electric field lines are closer together in a region, the field there is:", o: ["Weaker", "Stronger", "Zero", "Negative"], a: 1, en: "Denser field lines indicate a stronger electric field.", ar: "كل ما الخطوط تكون أقرب وأزحم، كل ما المجال يكون أقوى." },
+      { s: "L6", q: "Two electric field lines:", o: ["Cross at right angles", "Never cross each other", "Form closed loops around a single charge", "Always point north"], a: 1, en: "At any point, E has one unique direction, so field lines never cross.", ar: "خطوط المجال الكهربائي لا تتقاطع أبداً." },
+      { s: "L6", q: "The force on a charge q placed in a uniform electric field E is:", o: ["F = E / q", "F = q · E", "F = q² · E", "F = E / q²"], a: 1, en: "From E = F/q, F = qE.", ar: "القوة الكهربائية في مجال منتظم: F = qE." },
+      { s: "L6", q: "A negative charge placed in an electric field pointing RIGHT feels a force pointing:", o: ["Right", "Left", "Up", "Zero"], a: 1, en: "Negative charges feel a force opposite to the direction of E.", ar: "الشحنة السالبة بتتحرك عكس اتجاه المجال (شمال)." },
+      { s: "L6", q: "If q = 2 nC and r = 100 cm (1 m), then E is:", o: ["9 N/C", "18 N/C", "36 N/C", "4.5 N/C"], a: 1, en: "E = (9 × 2) / 1² = 18 N/C.", ar: "E = (9 × 2) ÷ 1 = 18 N/C." },
+      { s: "L6", q: "If E = 16 N/C at a point, what happens to E if q is tripled and r is unchanged?", o: ["16 N/C", "32 N/C", "48 N/C", "144 N/C"], a: 2, en: "3 × 16 = 48 N/C.", ar: "لما q تزيد 3 مرات، E تزيد 3 مرات: 3 × 16 = 48 N/C." },
+
+      // ===== LECTURE 7: Current, Ohm's Law, Resistors & Capacitors (30) =====
+      { s: "L7", q: "Current intensity (I) is defined as:", o: ["I = Q · t", "I = Q / t", "I = t / Q", "I = V · R"], a: 1, en: "Current is the net charge flowing per unit time: I = Q/t.", ar: "شدة التيار I = Q / t (الشحنة على الزمن)." },
+      { s: "L7", q: "1 Ampere (1 A) equals:", o: ["1 V/C", "1 C/s", "1 Ω·s", "1 J/s"], a: 1, en: "From I = Q/t, 1 A = 1 C/s.", ar: "1 أمبير = 1 كولوم / ثانية (C/s)." },
+      { s: "L7", q: "Ohm's Law (V = I·R) holds true at:", o: ["Increasing temperature", "Constant temperature", "Zero voltage", "Any temperature always"], a: 1, en: "Resistance depends on temperature, so Ohm's law requires constant temperature.", ar: "قانون أوم يتحقق فقط عند ثبوت درجة الحرارة (Constant temperature)." },
+      { s: "L7", q: "The SI unit of electrical resistance (R) is:", o: ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Farad (F)"], a: 2, en: "Resistance is measured in Ohms (Ω).", ar: "وحدة المقاومة الكهربائية هي الأوم (Ω)." },
+      { s: "L7", q: "How is a Voltmeter connected in a circuit to measure voltage across a resistor?", o: ["In series", "In parallel", "Before the battery only", "In place of a switch"], a: 1, en: "Voltmeters are always connected in parallel.", ar: "الفولتميتر يتوصل على التوازي (Parallel)." },
+      { s: "L7", q: "How is an Ammeter connected in a circuit to measure current?", o: ["In parallel", "In series", "Outside the circuit", "Across the voltmeter"], a: 1, en: "Ammeters are always connected in series so current flows through them.", ar: "الأميتر يتوصل على التوالي (Series)." },
+      { s: "L7", q: "In Ohm's law lab, if you plot V (y-axis) vs. I (x-axis), the slope equals:", o: ["1 / R", "R", "R / 2", "2R"], a: 1, en: "Since V = R·I, slope = ΔV/ΔI = R directly.", ar: "ميل خط العلاقة بين V و I يساوي المقاومة R مباشرة." },
+      { s: "L7", q: "If V = 10 V across a resistor R = 100 Ω (Lecture 7 example), the current I is:", o: ["10 A", "1 A", "0.1 A", "0.01 A"], a: 2, en: "I = V / R = 10 / 100 = 0.1 A.", ar: "I = V ÷ R = 10 ÷ 100 = 0.1 A." },
+      { s: "L7", q: "If I = 2 A flows through R = 5 Ω, what is the voltage V?", o: ["2.5 V", "7 V", "10 V", "20 V"], a: 2, en: "V = I·R = 2 × 5 = 10 V.", ar: "V = I × R = 2 × 5 = 10 V." },
+      { s: "L7", q: "For resistors connected in SERIES, which quantity is the SAME in all resistors?", o: ["Voltage (V)", "Current (I)", "Power (P)", "Resistance (R)"], a: 1, en: "In series: IT = I1 = I2 = I3, while VT = V1 + V2 + V3.", ar: "في التوالي، التيار I ثابت في كل المقاومات." },
+      { s: "L7", q: "The equivalent resistance of resistors in SERIES is:", o: ["RT = R1 + R2 + R3", "1/RT = 1/R1 + 1/R2 + 1/R3", "Smaller than the smallest resistor", "Always zero"], a: 0, en: "Series resistances simply add up: RT = R1 + R2 + R3.", ar: "في التوالي نجمع المقاومات: RT = R1 + R2 + R3." },
+      { s: "L7", q: "The total resistance in SERIES is always:", o: ["Smaller than the smallest resistor", "Greater than the largest resistor", "Equal to zero", "Equal to the average"], a: 1, en: "Adding positive resistances always gives a larger total.", ar: "المقاومة الكلية في التوالي دايماً أكبر من أكبر مقاومة." },
+      { s: "L7", q: "For resistors connected in PARALLEL, which quantity is the SAME across all branches?", o: ["Current (I)", "Voltage (V)", "Charge (Q)", "Resistance (R)"], a: 1, en: "In parallel: VT = V1 = V2 = V3, while IT = I1 + I2 + I3.", ar: "في التوازي، فرق الجهد V ثابت على كل الفروع." },
+      { s: "L7", q: "The formula for equivalent resistance of resistors in PARALLEL is:", o: ["RT = R1 + R2 + R3", "1/RT = 1/R1 + 1/R2 + 1/R3", "RT = (R1 + R2)/2", "RT = R1 − R2"], a: 1, en: "Parallel resistors combine by adding reciprocals.", ar: "في التوازي: 1/RT = 1/R1 + 1/R2 + 1/R3." },
+      { s: "L7", q: "The total resistance in PARALLEL is always:", o: ["Greater than the largest resistor", "Smaller than the smallest resistor", "Equal to the sum", "Double the largest"], a: 1, en: "Parallel paths lower the overall resistance below the smallest branch.", ar: "المقاومة الكلية في التوازي دايماً أصغر من أصغر مقاومة." },
+      { s: "L7", q: "Two resistors 12 Ω and 6 Ω in PARALLEL have equivalent resistance (Lec 7):", o: ["18 Ω", "9 Ω", "4 Ω", "2 Ω"], a: 2, en: "(12 × 6) / (12 + 6) = 72 / 18 = 4 Ω.", ar: "(12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω." },
+      { s: "L7", q: "Two resistors 4 Ω and 8 Ω in PARALLEL give (Lec 7):", o: ["12 Ω", "6 Ω", "2.66 Ω", "32 Ω"], a: 2, en: "(4 × 8) / (4 + 8) = 32 / 12 ≈ 2.66 Ω.", ar: "(4 × 8) ÷ (4 + 8) = 32 ÷ 12 ≈ 2.66 Ω." },
+      { s: "L7", q: "Combining 4 Ω, 5 Ω, and 2.66 Ω in SERIES gives (Lec 7 example):", o: ["11.66 Ω", "9.66 Ω", "2.66 Ω", "5.32 Ω"], a: 0, en: "RT = 4 + 5 + 2.66 = 11.66 Ω.", ar: "في التوالي نجمعهم: 4 + 5 + 2.66 = 11.66 Ω." },
+      { s: "L7", q: "Two equal resistors of 10 Ω connected in PARALLEL give:", o: ["20 Ω", "10 Ω", "5 Ω", "2.5 Ω"], a: 2, en: "Equal resistors in parallel: RT = R / 2 = 10 / 2 = 5 Ω.", ar: "مقاومتين متساويتين على التوازي: ناخد نص الواحدة = 5 Ω." },
+      { s: "L7", q: "Percentage error in the Ohm's Law experiment is calculated by:", o: ["|R_th − R_cal| / R_th × 100%", "|R_th − R_cal| / R_cal × 100%", "R_th / R_cal × 100%", "(R_th + R_cal) / 2"], a: 0, en: "Divide the absolute difference by the theoretical (accepted) value R_th.", ar: "نسبة الخطأ = |R_th − R_cal| ÷ R_th × 100% (دايماً موجبة والمقام R_th)." },
+      { s: "L7", q: "If R_th = 10 Ω and R_cal = 9.5 Ω, what is the percentage error?", o: ["0.5%", "5%", "9.5%", "50%"], a: 1, en: "|10 − 9.5| / 10 × 100% = 0.5 / 10 × 100% = 5%.", ar: "|10 − 9.5| ÷ 10 × 100% = 5%." },
+      { s: "L7", q: "The SI unit of capacitance (C) is the Farad (F), defined as:", o: ["1 C/V", "1 V/C", "1 C/s", "1 Ω/s"], a: 0, en: "C = Q / V, so 1 F = 1 C / V.", ar: "وحدة السعة هي الفاراد (F) وتساوي 1 C/V." },
+      { s: "L7", q: "Capacitance of a parallel-plate capacitor depends on:", o: ["Plate area A and separation d", "Only the color of plates", "Current I only", "Temperature only"], a: 0, en: "C = ε₀ A / d (proportional to A, inversely proportional to d).", ar: "سعة المكثف تعتمد على مساحة الألواح A والمسافة بينهما d." },
+      { s: "L7", q: "For capacitors connected in PARALLEL, the equivalent capacitance is:", o: ["1/Ceq = 1/C1 + 1/C2", "Ceq = C1 + C2", "Ceq = C1 · C2", "Smaller than the smallest"], a: 1, en: "Capacitors in parallel simply add up (opposite of resistors!).", ar: "المكثفات في التوازي بتتجمع (عكس المقاومات): Ceq = C1 + C2." },
+      { s: "L7", q: "For capacitors connected in SERIES, the equivalent capacitance is:", o: ["Ceq = C1 + C2", "1/Ceq = 1/C1 + 1/C2", "Greater than the largest", "Always double"], a: 1, en: "Series capacitors add reciprocally (opposite of resistors!).", ar: "المكثفات في التوالي: 1/Ceq = 1/C1 + 1/C2 (عكس المقاومات)." },
+      { s: "L7", q: "Two capacitors 20 μF and 5 μF in SERIES have equivalent capacitance (Lec 7 p.17):", o: ["25 μF", "15 μF", "4 μF", "10 μF"], a: 2, en: "(20 × 5) / (20 + 5) = 100 / 25 = 4 μF.", ar: "(20 × 5) ÷ (20 + 5) = 100 ÷ 25 = 4 μF." },
+      { s: "L7", q: "Three capacitors 4 μF, 6 μF, and 20 μF in PARALLEL give (Lec 7 p.17):", o: ["2.2 μF", "10 μF", "30 μF", "24 μF"], a: 2, en: "Parallel capacitors add: 4 + 6 + 20 = 30 μF.", ar: "في التوازي نجمعهم: 4 + 6 + 20 = 30 μF." },
+      { s: "L7", q: "Change in electric potential energy ΔU related to work done by the field W_field is:", o: ["ΔU = +W_field", "ΔU = −W_field", "ΔU = 0", "ΔU = W_field²"], a: 1, en: "Lecture 7 p.6: ΔU = −W_field.", ar: "التغير في طاقة الوضع الكهربائية يساوي سالب شغل المجال: ΔU = −W_field." },
+      { s: "L7", q: "Electrical power dissipated in a resistor represents the rate at which electrical energy becomes:", o: ["Mass", "Heat", "Charge", "Capacitance"], a: 1, en: "Lecture 7 p.26: power is the rate electrical energy converts into another form such as heat.", ar: "القدرة الكهربائية هي معدل تحول الطاقة الكهربائية إلى حرارة." },
+      { s: "L7", q: "A charge of 12 C passes through a wire in 4 s. The current I is:", o: ["3 A", "8 A", "16 A", "48 A"], a: 0, en: "I = Q / t = 12 / 4 = 3 A.", ar: "I = Q ÷ t = 12 ÷ 4 = 3 A." }
+    ];
+
+    // ---------- Three.js Ambient 3D Background ----------
+    let fxOn = true;
+    const canvas = document.getElementById('bg3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 11;
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // 3D Atom / Field wireframe rings
+    const ringGeo = new THREE.TorusGeometry(3.8, 0.035, 16, 80);
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.25 });
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.22 });
+    const ringMat3 = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.18 });
+    const r1 = new THREE.Mesh(ringGeo, ringMat1); r1.rotation.x = 1.1;
+    const r2 = new THREE.Mesh(ringGeo, ringMat2); r2.rotation.y = 0.9; r2.rotation.x = 0.4;
+    const r3 = new THREE.Mesh(ringGeo, ringMat3); r3.rotation.x = -0.8; r3.rotation.z = 0.6;
+    group.add(r1, r2, r3);
+
+    // Floating 3D core ico
+    const ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.4, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.18 })
+    );
+    group.add(ico);
+
+    // Star particles
+    const pCount = 180;
+    const pos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 28;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const stars = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.08, transparent: true, opacity: 0.55 }));
+    scene.add(stars);
+
+    let rafId = null;
+    function animate() {
+      if (fxOn) {
+        group.rotation.y += 0.0028;
+        group.rotation.x += 0.0011;
+        ico.rotation.y -= 0.0045;
+        stars.rotation.y -= 0.0006;
+        renderer.render(scene, camera);
+      }
+      rafId = requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // 3D Tilt on Card
+    const qCard = document.getElementById('qCard');
+    qCard.addEventListener('mousemove', e => {
+      if (!fxOn || window.innerWidth < 768) return;
+      const rect = qCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      qCard.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
+    });
+    qCard.addEventListener('mouseleave', () => {
+      qCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    document.getElementById('toggle3d').addEventListener('click', e => {
+      fxOn = !fxOn;
+      canvas.style.display = fxOn ? 'block' : 'none';
+      qCard.style.transform = 'none';
+      e.target.textContent = fxOn ? '3D FX: ON' : '3D FX: OFF';
+    });
+
+    // ---------- Quiz State ----------
+    let list = [...BANK];
+    let idx = 0;
+    let answers = {}; // key: original question text -> chosen index
+    let streak = 0;
+
+    function sectionName(s) {
+      return s === 'L2' ? 'Lecture 2 • Free Fall & 1D' : s === 'L6' ? 'Lecture 6 • Electric Field' : 'Lecture 7 • Ohm & Cap';
+    }
+
+    function computeStats() {
+      let score = 0;
+      list.forEach(item => {
+        if (answers[item.q] === item.a) score++;
+      });
+      document.getElementById('statProg').textContent = `${Math.min(idx + 1, list.length)} / ${list.length}`;
+      document.getElementById('statScore').textContent = `Score: ${score}`;
+      document.getElementById('statStreak').textContent = `Streak: ${streak}`;
+      document.getElementById('progBar').style.width = `${((idx + 1) / list.length) * 100}%`;
+    }
+
+    function renderMap() {
+      const grid = document.getElementById('mapGrid');
+      grid.innerHTML = '';
+      list.forEach((item, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'map-dot';
+        dot.textContent = i + 1;
+        if (i === idx) dot.classList.add('current');
+        if (answers[item.q] !== undefined) {
+          dot.classList.add(answers[item.q] === item.a ? 'ok' : 'bad');
+        }
+        dot.addEventListener('click', () => {
+          idx = i;
+          render();
+        });
+        grid.appendChild(dot);
+      });
+    }
+
+    function render() {
+      document.getElementById('resultCard').classList.add('hidden');
+      qCard.classList.remove('hidden');
+
+      const item = list[idx];
+      document.getElementById('qBadge').textContent = sectionName(item.s);
+      document.getElementById('qNum').textContent = `Question ${idx + 1} of ${list.length}`;
+      document.getElementById('qText').textContent = item.q;
+
+      const optsWrap = document.getElementById('optsWrap');
+      optsWrap.innerHTML = '';
+      const chosen = answers[item.q];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.o.forEach((txt, oi) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn p-3.5 flex items-start gap-2.5 text-sm text-slate-100';
+        btn.innerHTML = `<span class="mono font-extrabold text-xs px-2 py-0.5 rounded-md bg-slate-800 text-cyan-300 shrink-0">${letters[oi]}</span><span>${txt}</span>`;
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (oi === item.a) btn.classList.add('correct');
+          else if (oi === chosen) btn.classList.add('wrong');
+        } else {
+          btn.addEventListener('click', () => {
+            answers[item.q] = oi;
+            if (oi === item.a) streak++;
+            else streak = 0;
+            render();
+          });
+        }
+        optsWrap.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('expBox');
+      if (chosen !== undefined) {
+        const ok = chosen === item.a;
+        expBox.classList.remove('hidden');
+        expBox.className = `rounded-2xl p-4 border text-sm space-y-1.5 ${ok ? 'bg-emerald-950/35 border-emerald-400/50' : 'bg-rose-950/35 border-rose-400/50'}`;
+        document.getElementById('expHead').textContent = ok ? 'Correct!' : `Wrong — Correct Answer: ${letters[item.a]}`;
+        document.getElementById('expHead').className = `font-extrabold ${ok ? 'text-emerald-300' : 'text-rose-300'}`;
+        document.getElementById('expEn').textContent = item.en;
+        document.getElementById('expAr').textContent = item.ar;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('prevBtn').style.opacity = idx === 0 ? '0.45' : '1';
+      document.getElementById('nextBtn').textContent = idx === list.length - 1 ? 'Finish Exam ✓' : 'Next →';
+
+      const wrongCount = list.filter(x => answers[x.q] !== undefined && answers[x.q] !== x.a).length;
+      document.getElementById('reviewWrongBtn').classList.toggle('hidden', wrongCount === 0);
+
+      // Re-trigger subtle pop animation
+      qCard.classList.remove('pop-card');
+      void qCard.offsetWidth;
+      qCard.classList.add('pop-card');
+
+      computeStats();
+      renderMap();
+    }
+
+    function showResults() {
+      const score = list.filter(x => answers[x.q] === x.a).length;
+      const pct = Math.round((score / list.length) * 100);
+      qCard.classList.add('hidden');
+      const rc = document.getElementById('resultCard');
+      rc.classList.remove('hidden');
+      document.getElementById('finalScore').textContent = `${score} / ${list.length}`;
+      document.getElementById('finalPct').textContent = `Accuracy: ${pct}% — ${pct >= 85 ? 'عاش يا بطل، جاهز تقفل المودل!' : pct >= 65 ? 'كويس جداً، راجع الغلطات بس!' : 'كمّل مراجعة الغلطات وهتثبت في دماغك!'}`;
+    }
+
+    // ---------- Controls ----------
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (idx > 0) { idx--; render(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (idx < list.length - 1) { idx++; render(); }
+      else showResults();
+    });
+    document.getElementById('mapToggle').addEventListener('click', () => {
+      document.getElementById('qMap').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#modeBar [data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeBar [data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = btn.dataset.mode;
+        list = m === 'all' ? [...BANK] : BANK.filter(x => x.s === m);
+        idx = 0;
+        render();
+      });
+    });
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      idx = 0;
+      render();
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      answers = {}; streak = 0; idx = 0; render();
+    });
+    document.getElementById('restartAllBtn').addEventListener('click', () => {
+      answers = {}; streak = 0; list = [...BANK]; idx = 0; render();
+    });
+    function reviewWrong() {
+      const wrong = list.filter(x => answers[x.q] !== undefined && answers[x.q] !== x.a);
+      if (!wrong.length) return;
+      wrong.forEach(w => delete answers[w.q]);
+      list = wrong;
+      idx = 0;
+      streak = 0;
+      render();
+    }
+    document.getElementById('reviewWrongBtn').addEventListener('click', reviewWrong);
+    document.getElementById('retryWrongBtn').addEventListener('click', reviewWrong);
+
+    render();
+  </script>
+</body>
+</html>
